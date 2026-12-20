@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+
+  /* -----------------------------------------------------------------------
+   * Primitive tokens: raw values only. These should rarely be referenced
+   * directly by page components.
+   * --------------------------------------------------------------------- */
+  --font-body: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+
+  --blue-50: #f4f8ff;
+  --blue-100: #eaf2ff;
+  --blue-200: #dcecff;
+  --blue-400: #58a4ff;
+  --blue-500: #2f7bff;
+  --blue-600: #0b63f6;
+  --blue-700: #0754d4;
+  --leaf-500: #568f78;
+  --leaf-50: #eaf4ef;
+  --coral-600: #b5573f;
+  --orange-400: #ff8c56;
+  --orange-500: #ff7a3d;
+  --mint-200: #baf7dd;
+  --mint-300: #9cf3c9;
+  --mint-400: #aef1d4;
+  --ink-950: #071426;
+  --blue-650: #0969ff;
+  --blue-800: #0a55d8;
+  --navy-800: #0b2340;
+  --mist-50: #f3f7fb;
+  --mist-100: #f8fbfe;
+  --mist-200: #dfe9f3;
+  --slate-300: #c6d6e5;
+  --slate-500: #607184;
+  --slate-900: #172637;
+  --green-600: #2d7a4f;
+  --amber-700: #9a6619;
+  --red-700: #a33a32;
+  --white: #ffffff;
+  --radius-2: 10px;
+  --radius-3: 18px;
+  --radius-4: 24px;
+  --shadow-1: 0 8px 22px rgba(33, 86, 163, 0.08);
+  --shadow-2: 0 26px 70px rgba(26, 86, 170, 0.16);
+
+  /* -----------------------------------------------------------------------
+   * Semantic tokens: purpose-based aliases used across pages and themes.
+   * --------------------------------------------------------------------- */
+  --c-primary: var(--blue-600);
+  --c-primary-solid: var(--blue-600);
+  --c-primary-hover: var(--blue-700);
+  --c-primary-bright: var(--blue-500);
+  --c-primary-soft: var(--blue-100);
+  --c-primary-faint: var(--blue-50);
+  --c-leaf: var(--leaf-500);
+  --c-leaf-soft: var(--leaf-50);
+  --c-accent: var(--coral-600);
+  --c-bg: var(--mist-50);
+  --c-surface: var(--white);
+  --c-surface-soft: var(--mist-100);
+  --c-surface-glass: rgba(255, 255, 255, 0.82);
+  --c-divider: var(--mist-200);
+  --c-control-border: var(--slate-300);
+  --c-text: var(--slate-900);
+  --c-text-muted: var(--slate-500);
+  --c-success: var(--green-600);
+  --c-warning: var(--amber-700);
+  --c-danger: var(--red-700);
+  --c-info: var(--blue-600);
+  --c-grid-line: rgba(42, 111, 223, 0.055);
+  --role-student-color: var(--blue-600);
+  --role-station-color: #a76512;
+  --role-platform-color: #b53a2d;
+  --role-university-color: #6b647f;
+  --landing-stage-bg: linear-gradient(145deg, #1d8cff 0%, var(--blue-650) 56%, var(--blue-800) 100%);
+  --landing-dark-card-bg: linear-gradient(145deg, var(--ink-950), var(--navy-800));
+  --landing-cta-bg: linear-gradient(118deg, var(--blue-100) 0%, var(--blue-200) 68%, var(--blue-400) 100%);
+  --landing-cta-dark-bg: linear-gradient(118deg, #0c2847 0%, #124d86 52%, #187ac4 100%);
+  --shadow-sm: var(--shadow-1);
+  --shadow-lg: var(--shadow-2);
+  --focus-ring: rgba(11, 99, 246, 0.2);
+  --radius-card: var(--radius-3);
+  --radius-control: var(--radius-2);
+
+  /* -----------------------------------------------------------------------
+   * Component tokens: shared shell and controls.
+   * --------------------------------------------------------------------- */
+  --shell-max-width: 1280px;
+  --shell-header-height: 72px;
+  --shell-bg: var(--c-surface-glass);
+  --shell-border: var(--c-divider);
+  --button-primary-bg: var(--c-primary-solid);
+  --button-primary-fg: var(--white);
+  --button-primary-hover-bg: var(--c-primary-hover);
+  --card-bg: var(--c-surface);
+  --card-border: var(--c-divider);
+  --card-shadow: var(--shadow-sm);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --c-primary: #8bbcff;
+  --c-primary-solid: #2f6fe8;
+  --c-primary-hover: #3d80fa;
+  --c-primary-bright: #84b6ff;
+  --c-primary-soft: #183254;
+  --c-primary-faint: #14253c;
+  --c-leaf: #82b49f;
+  --c-leaf-soft: #19362e;
+  --c-accent: #e08b74;
+  --c-bg: #0e1722;
+  --c-surface: #162230;
+  --c-surface-soft: #1a2939;
+  --c-surface-glass: rgba(22, 34, 48, 0.88);
+  --c-divider: #2b3d51;
+  --c-control-border: #40556b;
+  --c-text: #e7eef7;
+  --c-text-muted: #a3b3c4;
+  --c-success: #78c89d;
+  --c-warning: #e4b45e;
+  --c-danger: #ef8d82;
+  --c-info: #8bbcff;
+  --c-grid-line: rgba(137, 182, 229, 0.055);
+  --role-student-color: #8cb9f2;
+  --role-station-color: #efba69;
+  --role-platform-color: #f19b8e;
+  --role-university-color: #c4bade;
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.36);
+  --focus-ring: rgba(128, 174, 240, 0.28);
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选择学校与校区 - 青禾流转</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qinghe.theme");
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
+      } catch (_error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/student-context.css') }}">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="brand-panel campus-brand-panel" aria-labelledby="campus-brand-title">
+      <div class="brand-ambient" aria-hidden="true"></div>
+      <header class="brand-lockup">
+        <a class="brand-mark-link" href="{{ url_for('auth.login') }}" aria-label="返回青禾流转登录页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 29c1-10 8-17 18-18-1 10-8 17-18 18Z"></path>
+              <path d="M13 34c7-7 13-11 22-14"></path>
+              <path d="M17 35c5 1 10 0 15-3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>青禾流转</strong>
+            <small>Qinghe Circle Campus</small>
+          </span>
+        </a>
+        <span class="network-status"><i aria-hidden="true"></i>校园身份核验中</span>
+      </header>
+
+      <div class="brand-copy campus-brand-copy">
+        <p class="brand-kicker">CAMPUS COORDINATES</p>
+        <h1 id="campus-brand-title">找到你的校园坐标<br><span>让每件物品遇见同校的人</span></h1>
+        <p class="brand-description">
+          在同一座校园里，把暂时闲置的教材、器材和生活好物，交给下一位刚好需要的人。
+        </p>
+      </div>
+
+      <div class="campus-visual" aria-hidden="true">
+        <svg class="campus-route-map" viewBox="0 0 620 330">
+          <path class="route-line route-line-back" d="M64 226C132 148 228 128 306 168S460 236 554 132"></path>
+          <path class="route-line route-line-front" d="M64 226C132 148 228 128 306 168S460 236 554 132"></path>
+          <circle class="route-pulse pulse-one" cx="136" cy="155" r="5"></circle>
+          <circle class="route-pulse pulse-two" cx="420" cy="207" r="4"></circle>
+        </svg>
+
+        <div class="campus-id-card">
+          <span class="campus-id-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5"></path><path d="M5 10v9h14v-9"></path><path d="M9 19v-5h6v5"></path></svg>
+          </span>
+          <span>
+            <small>你的校园身份</small>
+            <strong>学校 · 校区</strong>
+          </span>
+          <b>{{ universities | length }}<small>所高校可选</small></b>
+        </div>
+
+        <div class="campus-node node-school">
+          <span class="node-dot"></span>
+          <span><small>同校相遇</small><strong>身边的人更方便</strong></span>
+        </div>
+        <div class="campus-node node-campus">
+          <span class="node-dot"></span>
+          <span><small>熟悉范围</small><strong>常去的校区流转</strong></span>
+        </div>
+        <div class="campus-node node-login">
+          <span class="node-dot"></span>
+          <span><small>好物继续</small><strong>托付都有回应</strong></span>
+        </div>
+
+        <div class="campus-building building-left">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="campus-building building-right">
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <ul class="campus-proof">
+        <li><strong>同校相遇</strong><span>把物品交给身边的同学</span></li>
+        <li><strong>熟悉范围</strong><span>学校和校区自然连在一起</span></li>
+        <li><strong>放心托付</strong><span>每一次交接都有记录</span></li>
+      </ul>
+    </section>
+
+    <section class="form-panel campus-form-panel" aria-labelledby="context-title">
+      <header class="form-topbar">
+        <span class="secure-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          学生登录范围
+        </span>
+        <div class="topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+          </button>
+          <a href="{{ url_for('auth.login', next=next_target) if next_target else url_for('auth.login') }}">返回登录</a>
+        </div>
+      </header>
+
+      <div class="login-card context-form-card">
+        <div class="role-chip">在校学生</div>
+        <h2 id="context-title">选择学校与校区</h2>
+        <p class="login-intro">先选择学校，再从该校已登记校区中确认你的登录范围。</p>
+
+        <ol class="context-steps" aria-label="学生登录范围选择步骤">
+          <li class="is-current" data-step="school"><span>1</span>学校</li>
+          <li data-step="campus"><span>2</span>校区</li>
+          <li><span>3</span>学生登录</li>
+        </ol>
+
+        <form method="post" action="{{ url_for('auth.student_context') }}" id="student-context-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ next_target or '' }}">
+
+          <div class="form-field university-picker" id="university-picker">
+            <label for="university-filter">搜索学校</label>
+            <div class="university-combobox">
+              <div class="input-shell context-input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+                </span>
+                <input id="university-filter" type="search" placeholder="输入校名或城市关键字"
+                       role="combobox" aria-autocomplete="list" aria-expanded="false"
+                       aria-controls="university-results" aria-describedby="university-search-hint university-error"
+                       autocomplete="off">
+              </div>
+              <div id="university-results" class="university-results" role="listbox" aria-label="学校搜索结果" hidden></div>
+            </div>
+
+            <select id="university_id" name="university_id" class="university-native" tabindex="-1" aria-hidden="true">
+              <option value="" selected disabled>请选择学校</option>
+              {% for uni in universities %}
+                <option value="{{ uni.id }}" data-name="{{ uni.name }} {{ uni.city }}"
+                        {% if selected_university_id == uni.id %}selected{% endif %}>
+                  {{ uni.name }}（{{ uni.city }} · {{ '本科' if uni.education_level == 'undergraduate' else '专科' }}）
+                </option>
+              {% endfor %}
+            </select>
+            <span class="visually-hidden" id="university-search-hint">输入校名或城市关键字搜索学校。</span>
+            <p class="field-error" id="university-error" hidden>请从搜索结果中选择学校。</p>
+          </div>
+
+          <div class="form-field">
+            <label for="campus_id">校区</label>
+            <select id="campus_id" name="campus_id" required disabled>
+              <option value="" selected disabled>请先选择学校</option>
+              {% for uni in universities %}
+                {% for campus in uni.campuses %}
+                  <option value="{{ campus.id }}" data-university="{{ uni.id }}"
+                          data-single="{{ '1' if uni.single_campus else '0' }}"
+                          {% if uni.single_campus %}data-single-name="{{ uni.name }}"{% endif %}
+                          {% if selected_campus_id == campus.id %}selected{% endif %}>
+                    {{ uni.name if uni.single_campus else campus.name }}
+                  </option>
+                {% endfor %}
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="context-selection" id="selection-summary" role="status">
+            <span class="context-selection-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg>
+            </span>
+            <span><small>当前选择</small><strong>尚未选择学校和校区</strong></span>
+          </div>
+
+          <button class="submit-button" type="submit" id="context-submit" disabled>
+            <span>继续学生登录</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg>
+          </button>
+        </form>
+
+        <p class="login-footnote">学生账号必须与学校导入名单中的学校和校区一致。</p>
+      </div>
+
+      <footer class="panel-footer">
+        <span>青禾流转 · 校园循环共享平台</span>
+        <span>同校范围 · 安全流转</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+  <script>
+    (() => {
+      const filterInput = document.getElementById("university-filter");
+      const universitySelect = document.getElementById("university_id");
+      const campusSelect = document.getElementById("campus_id");
+      const universityPicker = document.getElementById("university-picker");
+      const universityResults = document.getElementById("university-results");
+      const universityError = document.getElementById("university-error");
+      const submit = document.getElementById("context-submit");
+      const summary = document.getElementById("selection-summary");
+      const stepSchool = document.querySelector('[data-step="school"]');
+      const stepCampus = document.querySelector('[data-step="campus"]');
+      const schoolOptions = Array.from(universitySelect.options).filter((option) => option.value);
+      let activeIndex = -1;
+
+      universityPicker.classList.add("is-enhanced");
+      universitySelect.removeAttribute("required");
+
+      function optionLabel(option) {
+        return option.textContent.trim();
+      }
+
+      function closeResults() {
+        universityResults.hidden = true;
+        filterInput.setAttribute("aria-expanded", "false");
+        filterInput.removeAttribute("aria-activedescendant");
+        activeIndex = -1;
+      }
+
+      function setActiveResult(index) {
+        const buttons = Array.from(universityResults.querySelectorAll(".university-option"));
+        if (!buttons.length) return;
+        activeIndex = (index + buttons.length) % buttons.length;
+        buttons.forEach((button, buttonIndex) => {
+          button.classList.toggle("is-active", buttonIndex === activeIndex);
+        });
+        filterInput.setAttribute("aria-activedescendant", buttons[activeIndex].id);
+        buttons[activeIndex].scrollIntoView({ block: "nearest" });
+      }
+
+      function chooseUniversity(option) {
+        universitySelect.value = option.value;
+        filterInput.value = optionLabel(option);
+        universityError.hidden = true;
+        closeResults();
+        refreshCampuses();
+        campusSelect.focus();
+      }
+
+      function renderResults() {
+        const keyword = filterInput.value.trim().toLowerCase();
+        if (!keyword) {
+          closeResults();
+          return;
+        }
+        const matches = schoolOptions.filter((option) =>
+          (option.dataset.name || "").toLowerCase().includes(keyword)
+        );
+        universityResults.replaceChildren();
+        activeIndex = -1;
+        if (!matches.length) {
+          const empty = document.createElement("p");
+          empty.className = "university-empty";
+          empty.textContent = "没有匹配的学校，请换个关键字。";
+          universityResults.append(empty);
+        } else {
+          matches.slice(0, 30).forEach((option, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.id = `university-option-${index}`;
+            button.className = "university-option";
+            button.setAttribute("role", "option");
+            button.dataset.value = option.value;
+            button.textContent = optionLabel(option);
+            button.addEventListener("click", () => chooseUniversity(option));
+            universityResults.append(button);
+          });
+        }
+        universityResults.hidden = false;
+        filterInput.setAttribute("aria-expanded", "true");
+      }
+
+      function selectedUniversityName() {
+        return universitySelect.selectedIndex > 0 ? universitySelect.selectedOptions[0].textContent.trim() : "";
+      }
+
+      function selectedCampusName() {
+        return campusSelect.selectedIndex > 0 ? campusSelect.selectedOptions[0].textContent.trim() : "";
+      }
+
+      function updateSummary() {
+        const university = selectedUniversityName();
+        const campus = selectedCampusName();
+        const ready = Boolean(university && campus);
+        summary.querySelector("strong").textContent = ready
+          ? `${university} · ${campus}`
+          : university
+            ? `${university} · 等待选择校区`
+            : "尚未选择学校和校区";
+        summary.classList.toggle("is-ready", ready);
+        submit.disabled = !ready;
+        stepSchool.classList.toggle("is-complete", Boolean(university));
+        stepCampus.classList.toggle("is-current", Boolean(university) && !campus);
+        stepCampus.classList.toggle("is-complete", Boolean(campus));
+      }
+
+      function refreshCampuses() {
+        const universityId = universitySelect.value;
+        let firstVisible = null;
+        let matched = 0;
+        campusSelect.querySelectorAll("option[data-university]").forEach((option) => {
+          const visible = option.dataset.university === universityId;
+          option.hidden = !visible;
+          option.disabled = !visible;
+          if (visible) {
+            matched += 1;
+            if (!firstVisible) firstVisible = option;
+          }
+        });
+        const placeholder = campusSelect.querySelector('option[value=""]');
+        placeholder.hidden = matched > 0;
+        campusSelect.disabled = matched === 0;
+        const current = campusSelect.selectedOptions[0];
+        const currentVisible = current && current.dataset.university === universityId;
+        if (matched > 0 && !currentVisible) firstVisible.selected = true;
+        if (matched === 0) campusSelect.value = "";
+        updateSummary();
+      }
+
+      filterInput.addEventListener("input", () => {
+        const selected = universitySelect.selectedOptions[0];
+        if (selected && filterInput.value.trim() !== optionLabel(selected)) {
+          universitySelect.value = "";
+          refreshCampuses();
+        }
+        universityError.hidden = true;
+        renderResults();
+      });
+
+      filterInput.addEventListener("focus", () => {
+        if (filterInput.value.trim() && !universitySelect.value) renderResults();
+      });
+
+      filterInput.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          if (universityResults.hidden) renderResults();
+          const offset = event.key === "ArrowDown" ? 1 : -1;
+          setActiveResult(activeIndex + offset);
+        } else if (event.key === "Enter" && activeIndex >= 0) {
+          event.preventDefault();
+          universityResults.querySelectorAll(".university-option")[activeIndex]?.click();
+        } else if (event.key === "Escape") {
+          closeResults();
+        }
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!universityPicker.contains(event.target)) closeResults();
+      });
+
+      document.getElementById("student-context-form").addEventListener("submit", (event) => {
+        if (!universitySelect.value) {
+          event.preventDefault();
+          universityError.hidden = false;
+          filterInput.focus();
+        }
+      });
+
+      universitySelect.addEventListener("change", refreshCampuses);
+      campusSelect.addEventListener("change", updateSummary);
+      const initiallySelected = universitySelect.selectedOptions[0];
+      if (initiallySelected && initiallySelected.value) {
+        filterInput.value = optionLabel(initiallySelected);
+      }
+      refreshCampuses();
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

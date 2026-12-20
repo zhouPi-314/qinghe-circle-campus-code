@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ '平台概览' if g.current_user.is_platform_admin else '本校管理' }} - 青禾流转{% endblock %}
+{% block content %}
+<section class="card module-hero">
+  <div>
+    <p class="home-kicker">GOVERNANCE OVERVIEW</p>
+    <h1>{{ '平台概览' if g.current_user.is_platform_admin else '本校管理' }}</h1>
+    <p class="page-lead">统计只包含管理范围。组织、账号、名单、审核、争议与审计入口集中管理。</p>
+  </div>
+  <div class="module-hero-meta">
+    <span class="module-meta-chip">{{ '全局管理范围' if g.current_user.is_platform_admin else '仅本校范围' }}</span>
+    <span class="module-meta-chip">关键动作留痕</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="module-section-head">
+    <h2>运行摘要</h2>
+    <p>数字来自当前账号可访问的管理范围。</p>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><span class="stat-num">{{ counts.universities }}</span><span class="stat-label">高校</span></div>
+    <div class="stat"><span class="stat-num">{{ counts.campuses }}</span><span class="stat-label">校区</span></div>
+    <div class="stat"><span class="stat-num">{{ counts.users }}</span><span class="stat-label">账号</span></div>
+    <div class="stat"><span class="stat-num">{{ counts.stations }}</span><span class="stat-label">站点</span></div>
+    <div class="stat"><span class="stat-num">{{ counts['items'] }}</span><span class="stat-label">物品</span></div>
+    <div class="stat"><span class="stat-num">{{ counts.requests }}</span><span class="stat-label">流转申请</span></div>
+    <div class="stat"><span class="stat-num">{{ counts.projects }}</span><span class="stat-label">公益项目</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="module-section-head">
+    <h2>管理入口</h2>
+    <p>按当前角色范围显示可执行的管理动作。</p>
+  </div>
+  <div class="management-grid">
+    <a class="management-card" href="{{ url_for('admin.organizations') }}">
+      <strong>组织管理</strong>
+      <span>{{ '高校、校区、站点与授权' if g.current_user.is_platform_admin else '本校校区、站点与授权' }}</span>
+      <b>进入管理</b>
+    </a>
+    <a class="management-card" href="{{ url_for('admin.users') }}">
+      <strong>账号管理</strong>
+      <span>{{ '管理员账号导入与状态管理' if g.current_user.is_platform_admin else '本校公益管理员账号' }}</span>
+      <b>进入管理</b>
+    </a>
+    <a class="management-card" href="{{ url_for('admin.student_imports') }}">
+      <strong>学生名单</strong>
+      <span>名单导入、匹配结果与批次记录</span>
+      <b>查看名单</b>
+    </a>
+    <a class="management-card" href="{{ url_for('admin.moderation') }}">
+      <strong>内容审核</strong>
+      <span>处理违规或需要下架的校园物品</span>
+      <b>进入审核</b>
+    </a>
+    <a class="management-card" href="{{ url_for('admin.disputes') }}">
+      <strong>争议处理</strong>
+      <span>查看证据、双方说明与处理结论</span>
+      <b>处理争议</b>
+    </a>
+    <a class="management-card" href="{{ url_for('admin.audit') }}">
+      <strong>审计日志</strong>
+      <span>追踪关键操作、时间与责任范围</span>
+      <b>查看日志</b>
+    </a>
+  </div>
+</section>
+
+<section class="card">
+  <div class="module-section-head">
+    <h2>{{ '高校与校区' if g.current_user.is_platform_admin else '本校与校区' }}</h2>
+    <p>基础组织数据概览。</p>
+  </div>
+  {% if universities %}
+    <div class="table-scroll">
+      <table class="org-table">
+        <thead><tr><th>学校</th><th>城市</th><th>校区</th></tr></thead>
+        <tbody>
+          {% for uni in universities %}
+            <tr><td>{{ uni.name }}</td><td>{{ uni.city }}</td>
+              <td>{{ uni.campuses | join('、') if uni.campuses else '—' }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="page-lead">暂无高校数据。</p>
+  {% endif %}
+</section>
+{% endblock %}

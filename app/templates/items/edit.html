@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}编辑物品 - 青禾流转{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>编辑物品</h1>
+  <p class="page-lead">存在进行中的流转时不能修改关键信息或下架。</p>
+  <form method="post" action="{{ url_for('items.edit_item', item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field">
+      <label for="title">物品名称</label>
+      <input id="title" name="title" type="text" maxlength="160" value="{{ form.title }}" required>
+      {% if field_errors.title %}<p class="field-error">{{ field_errors.title }}</p>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="description">物品描述</label>
+      <textarea id="description" name="description" rows="4" required>{{ form.description }}</textarea>
+      {% if field_errors.description %}<p class="field-error">{{ field_errors.description }}</p>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="category_id">分类</label>
+      <select id="category_id" name="category_id" required>
+        {% for cat in categories %}<option value="{{ cat.id }}" {% if form.category_id == cat.id|string %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+      </select>
+      {% if field_errors.category_id %}<p class="field-error">{{ field_errors.category_id }}</p>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="mode">流转方式</label>
+      <select id="mode" name="mode" required>
+        {% for value, label in mode_labels.items() %}<option value="{{ value }}" {% if form.mode == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      {% if field_errors.mode %}<p class="field-error">{{ field_errors.mode }}</p>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="condition">成色</label>
+      <select id="condition" name="condition" required>
+        {% for value, label in condition_labels.items() %}<option value="{{ value }}" {% if form.condition == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      {% if field_errors.condition %}<p class="field-error">{{ field_errors.condition }}</p>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="campus_id">所在校区</label>
+      <select id="campus_id" name="campus_id" required>
+        {% for campus in campuses %}<option value="{{ campus.id }}" {% if form.campus_id == campus.id|string %}selected{% endif %}>{{ campus.name }}</option>{% endfor %}
+      </select>
+      {% if field_errors.campus_id %}<p class="field-error">{{ field_errors.campus_id }}</p>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="sale_price">价格（仅二手交易必填）</label>
+      <input id="sale_price" name="sale_price" type="text" inputmode="decimal" value="{{ form.sale_price }}">
+      {% if field_errors.sale_price %}<p class="field-error">{{ field_errors.sale_price }}</p>{% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary">保存修改</button>
+    <a class="btn btn-ghost" href="{{ url_for('items.my_items') }}">返回我的物品</a>
+  </form>
+</section>
+{% endblock %}

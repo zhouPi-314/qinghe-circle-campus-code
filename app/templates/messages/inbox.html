@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}私聊 - 青禾流转{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">安全流转沟通</p>
+    <h1>私聊</h1>
+    <p class="page-lead">仅展示已经接受的流转双方。平台不会开放陌生人搜索或文件发送。</p>
+  </div>
+</section>
+
+{% if threads %}
+  <div class="thread-list">
+    {% for row in threads %}
+      {% set other = row.counterpart %}
+      <a class="card thread-list-item" href="{{ url_for('messages.thread', request_id=row.request.id) }}">
+        <span class="avatar avatar-medium avatar-fallback" aria-hidden="true">{{ other.nickname[:1] }}</span>
+        <span class="thread-list-body">
+          <span class="thread-list-top">
+            <strong>{{ other.nickname }}</strong>
+            {% if row.unread_count %}<span class="badge">{{ row.unread_count }} 条未读</span>{% endif %}
+          </span>
+          <span>关于「{{ row.request.item.title }}」</span>
+          {% if row.last_message %}
+            <span class="thread-preview">{{ row.last_message.body[:72] }}</span>
+          {% else %}
+            <span class="thread-preview">尚无消息，可进入后开始沟通。</span>
+          {% endif %}
+          {% if row.blocked_by_me %}<span class="status-note">你已拉黑对方</span>{% endif %}
+        </span>
+        <span aria-hidden="true">›</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <section class="card empty-state">
+    <h2>暂无可私聊的流转</h2>
+    <p>对方接受申请后，可从申请详情进入私聊。</p>
+    <a class="btn btn-primary" href="{{ url_for('circulation.my_requests') }}">查看我的申请</a>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生注册 - 青禾流转</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qinghe.theme");
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
+      } catch (_error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register-auth.css') }}">
+</head>
+<body>
+  <main class="login-shell register-shell">
+    <section class="brand-panel register-brand-panel" aria-labelledby="register-brand-title">
+      <div class="brand-ambient" aria-hidden="true"></div>
+      <header class="brand-lockup">
+        <a class="brand-mark-link" href="{{ url_for('auth.login') }}" aria-label="返回青禾流转登录页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 29c1-10 8-17 18-18-1 10-8 17-18 18Z"></path>
+              <path d="M13 34c7-7 13-11 22-14"></path>
+              <path d="M17 35c5 1 10 0 15-3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>青禾流转</strong>
+            <small>Qinghe Circle Campus</small>
+          </span>
+        </a>
+        <span class="network-status"><i aria-hidden="true"></i>学生名单安全核验</span>
+      </header>
+
+      <div class="brand-copy register-brand-copy">
+        <p class="brand-kicker">STUDENT VERIFICATION</p>
+        <h1 id="register-brand-title">让熟悉的好物<br><span>在校园里继续相遇</span></h1>
+        <p class="brand-description">
+          从同校同学开始，把教材、器材和生活好物交给下一位需要的人。名单信息只用于确认本校身份，不公开展示。
+        </p>
+      </div>
+
+      <div class="identity-visual" aria-hidden="true">
+        <svg class="identity-route" viewBox="0 0 620 330">
+          <path d="M40 246C142 160 228 154 308 186S470 238 576 136"></path>
+          <circle cx="103" cy="208" r="4"></circle>
+          <circle cx="486" cy="205" r="5"></circle>
+        </svg>
+
+        <div class="student-pass-card">
+          <div class="pass-topline">
+            <span><i></i>QINGHE CAMPUS PASS</span>
+            <b>校园名单</b>
+          </div>
+          <div class="pass-profile">
+            <span class="pass-avatar">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5"></path></svg>
+            </span>
+            <span><small>学生身份</small><strong>本校同学</strong></span>
+            <span class="pass-status"><i></i>待核验</span>
+          </div>
+          <dl class="pass-details">
+            <div><dt>身份</dt><dd>本校学生</dd></div>
+            <div><dt>校验</dt><dd>学号 · 手机号</dd></div>
+          </dl>
+          <div class="pass-track"><span></span></div>
+          <div class="pass-scanline"></div>
+        </div>
+
+        <div class="verify-chip chip-identity">
+          <span>
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </span>
+          学号归属
+        </div>
+        <div class="verify-chip chip-phone">
+          <span>
+            <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+          </span>
+          手机号匹配
+        </div>
+        <div class="verify-chip chip-private">
+          <span>
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          </span>
+          密码安全存储
+        </div>
+      </div>
+
+      <ul class="register-proof">
+        <li><strong>名单核验</strong><span>学号与手机号必须匹配</span></li>
+        <li><strong>隐私保护</strong><span>完整手机号不公开展示</span></li>
+        <li><strong>本校开启</strong><span>注册后只进入本校范围</span></li>
+      </ul>
+    </section>
+
+    <section class="form-panel register-form-panel" aria-labelledby="register-title">
+      <header class="form-topbar">
+        <span class="secure-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          学生账号注册
+        </span>
+        <div class="topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+          </button>
+          <a href="{{ url_for('auth.login', next=next_target) if next_target else url_for('auth.login') }}">返回登录</a>
+        </div>
+      </header>
+
+      <div class="login-card register-form-card">
+        <div class="role-chip">在校学生</div>
+        <h2 id="register-title">学生注册</h2>
+        <p class="login-intro">姓名、学院、专业、年级、班级和校区由学校名单带入，无法自行修改。</p>
+
+        <div class="register-context-card">
+          <span class="register-context-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5"></path><path d="M5 10v9h14v-9"></path><path d="M9 19v-5h6v5"></path></svg>
+          </span>
+          <span>
+            <small>当前学校与校区</small>
+            <strong>{{ campus_display or university.name }}</strong>
+          </span>
+        </div>
+
+        <form method="post" action="{{ url_for('auth.register') }}" id="register-form"
+              data-sms-url="{{ url_for('auth.register_sms_code') }}"
+              data-captcha-url="{{ url_for('auth.register_captcha') }}"
+              data-resend-after="{{ registration_resend_after or 0 }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ next_target or '' }}">
+          <input type="hidden" name="verification_request_id" value="{{ registration_verification_token or '' }}">
+
+          <div class="form-field {% if field_errors.student_no %}has-error{% endif %}">
+            <label for="student_no">学号</label>
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8" cy="11" r="2"></circle><path d="M5.5 16c.4-1.5 1.3-2.2 2.5-2.2s2.1.7 2.5 2.2M13 10h5M13 14h4"></path></svg>
+              </span>
+              <input id="student_no" name="student_no" type="text" value="{{ form.get('student_no', '') }}" required
+                     autocomplete="username"
+                     aria-describedby="{{ 'err-student-no' if field_errors.student_no else '' }}">
+            </div>
+            {% if field_errors.student_no %}<p class="field-error" id="err-student-no">{{ field_errors.student_no }}</p>{% endif %}
+          </div>
+
+          <div class="form-field {% if field_errors.phone %}has-error{% endif %}">
+            <label for="phone">手机号</label>
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M10 18.5h4"></path></svg>
+              </span>
+              <input id="phone" name="phone" type="tel" value="{{ form.get('phone', '') }}" maxlength="11" required
+                     autocomplete="tel" aria-describedby="phone-hint{{ ' err-phone' if field_errors.phone else '' }}">
+            </div>
+            <p class="field-hint" id="phone-hint">必须与学校导入名单中的手机号一致。</p>
+            {% if field_errors.phone %}<p class="field-error" id="err-phone">{{ field_errors.phone }}</p>{% endif %}
+          </div>
+
+          <div class="form-field {% if field_errors.captcha %}has-error{% endif %}">
+            <label for="captcha">图形验证码</label>
+            <div class="captcha-row">
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="m7 15 3-3 2 2 3-4 2 2"></path></svg>
+                </span>
+                <input id="captcha" name="captcha" type="text" maxlength="4"
+                       {% if not registration_verification_id %}required{% endif %}
+                       autocomplete="off" autocapitalize="characters" spellcheck="false"
+                       aria-describedby="{{ 'err-captcha' if field_errors.captcha else '' }}">
+              </div>
+              <img id="captcha-image" src="{{ url_for('auth.register_captcha') }}"
+                   alt="图形验证码，看不清可刷新" width="120" height="40">
+              <button id="captcha-refresh" type="button" class="btn btn-ghost btn-compact">换一张</button>
+            </div>
+            {% if field_errors.captcha %}<p class="field-error" id="err-captcha">{{ field_errors.captcha }}</p>{% endif %}
+          </div>
+
+          <div class="form-field {% if field_errors.sms_code %}has-error{% endif %}">
+            <label for="sms_code">短信验证码</label>
+            <div class="captcha-row">
+              <div class="input-shell">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"></rect><path d="m5 8 7 5 7-5"></path></svg>
+                </span>
+                <input id="sms_code" name="sms_code" type="text" inputmode="numeric"
+                       pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"
+                       value="{{ form.get('sms_code', '') }}"
+                       aria-describedby="sms-code-hint{{ ' err-sms-code' if field_errors.sms_code else '' }}">
+              </div>
+              <button id="send-sms-code" type="submit" formaction="{{ url_for('auth.register_sms_code') }}"
+                      class="btn btn-primary btn-compact">获取验证码</button>
+            </div>
+            <p class="field-hint" id="sms-code-hint">验证码 5 分钟内有效，同一账号 60 秒后可重新获取。</p>
+            {% if field_errors.sms_code %}<p class="field-error" id="err-sms-code">{{ field_errors.sms_code }}</p>{% endif %}
+          </div>
+
+          <p id="sms-request-status" class="field-status" role="status" aria-live="polite" hidden></p>
+          {% if registration_mock_code %}
+            <p class="field-hint" id="mock-sms-code">本地模拟验证码：<strong>{{ registration_mock_code }}</strong></p>
+          {% endif %}
+
+          <div class="form-field {% if field_errors.password %}has-error{% endif %}">
+            <label for="password">设置密码</label>
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+              </span>
+              <input id="password" name="password" type="password" autocomplete="new-password" required
+                     aria-describedby="password-hint{{ ' err-password' if field_errors.password else '' }}">
+            </div>
+            <p class="field-hint" id="password-hint">至少 8 位，需同时包含字母和数字。</p>
+            {% if field_errors.password %}<p class="field-error" id="err-password">{{ field_errors.password }}</p>{% endif %}
+          </div>
+
+          <div class="form-field {% if field_errors.password_confirm %}has-error{% endif %}">
+            <label for="password_confirm">确认密码</label>
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="m9 15 2 2 4-4"></path></svg>
+              </span>
+              <input id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required
+                     aria-describedby="{{ 'err-password-confirm' if field_errors.password_confirm else '' }}">
+            </div>
+            {% if field_errors.password_confirm %}
+              <p class="field-error" id="err-password-confirm">{{ field_errors.password_confirm }}</p>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="submit-button">
+            <span>完成学生注册</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg>
+          </button>
+        </form>
+
+        <p class="login-footnote">已在名单中注册过？<a href="{{ url_for('auth.login') }}">前往登录</a></p>
+      </div>
+
+      <footer class="panel-footer">
+        <span>青禾流转 · 校园循环共享平台</span>
+        <span>仅限名单内本校学生注册</span>
+      </footer>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/register.js') }}" defer></script>
+</body>
+</html>

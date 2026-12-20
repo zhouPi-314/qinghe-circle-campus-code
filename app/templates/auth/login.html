@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ role_display }}登录 - 青禾流转</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qinghe.theme");
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
+      } catch (_error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body data-initial-role="{{ role or '' }}">
+  <main class="login-shell">
+    <section class="brand-panel" aria-labelledby="brand-title">
+      <div class="brand-ambient" aria-hidden="true"></div>
+      <header class="brand-lockup">
+        <a class="brand-mark-link" href="{{ url_for('auth.login') }}" aria-label="返回青禾流转登录页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M12 29c1-10 8-17 18-18-1 10-8 17-18 18Z"></path>
+              <path d="M13 34c7-7 13-11 22-14"></path>
+              <path d="M17 35c5 1 10 0 15-3"></path>
+            </svg>
+          </span>
+          <span>
+            <strong>青禾流转</strong>
+            <small>Qinghe Circle Campus</small>
+          </span>
+        </a>
+        <span class="network-status"><i aria-hidden="true"></i>校园循环网络在线</span>
+      </header>
+
+      <div class="brand-copy">
+        <p class="brand-kicker">CAMPUS CIRCULAR NETWORK</p>
+        <h1 id="brand-title">让闲置重新流动<br><span>让每一次传递都有回应</span></h1>
+        <p class="brand-description">连接同校同学、公益站点与校园组织，让教材、器材和生活好物在可信范围内继续被需要。</p>
+      </div>
+
+      <div class="circulation-visual" aria-hidden="true">
+        <div class="visual-grid"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="floating-dot dot-one"></div>
+        <div class="floating-dot dot-two"></div>
+        <div class="floating-dot dot-three"></div>
+        <div class="floating-dot dot-four"></div>
+
+        <div class="hub-shadow"></div>
+        <div class="hub">
+          <div class="hub-ring hub-ring-back"></div>
+          <div class="hub-core">
+            <div class="hub-topline">
+              <span class="mini-status"><i></i>LIVE</span>
+              <span class="hub-route">同校流转中</span>
+            </div>
+            <div class="hub-center">
+              <svg class="hub-leaf" viewBox="0 0 120 120">
+                <path d="M31 74c2-25 22-43 55-45-2 27-22 46-55 45Z"></path>
+                <path d="M28 95c17-18 34-31 59-43"></path>
+                <path d="M37 93c13 3 28 1 42-7"></path>
+              </svg>
+              <span>共享 · 循环 · 再利用</span>
+            </div>
+            <div class="hub-stats">
+              <span><b>4</b>流转方式</span>
+              <span><b>141</b>四川高校</span>
+            </div>
+          </div>
+          <div class="hub-ring hub-ring-front"></div>
+        </div>
+
+        <div class="floating-item item-book">
+          <span class="item-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11v15H6.5A2.5 2.5 0 0 0 4 21.5v-15Z"></path><path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H13v15h4.5a2.5 2.5 0 0 1 2.5 2.5v-15Z"></path></svg>
+          </span>
+          <span><b>书籍教材</b><small>等待新读者</small></span>
+        </div>
+        <div class="floating-item item-box">
+          <span class="item-icon">
+            <svg viewBox="0 0 24 24"><path d="m4 8 8-4 8 4-8 4-8-4Z"></path><path d="M4 8v12l8 4 8-4V8"></path><path d="M12 12v8"></path></svg>
+          </span>
+          <span><b>生活用品</b><small>找到下一位同学</small></span>
+        </div>
+        <div class="floating-item item-charity">
+          <span class="item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.2-7-10a4 4 0 0 1 7-2.3A4 4 0 0 1 19 10c0 5.8-7 10-7 10Z"></path></svg>
+          </span>
+          <span><b>公益捐赠</b><small>站点核验可追溯</small></span>
+        </div>
+      </div>
+
+      <ul class="trust-points">
+        <li><strong>同校隔离</strong><span>跨校数据不可见</span></li>
+        <li><strong>全程留痕</strong><span>交接与审计可追溯</span></li>
+        <li><strong>绿色循环</strong><span>减少一次性闲置</span></li>
+      </ul>
+    </section>
+
+    <section class="form-panel" aria-labelledby="login-title">
+      <header class="form-topbar">
+        <span class="secure-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          安全访问
+        </span>
+        <div class="topbar-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+          </button>
+          <details class="identity-switcher" data-role-picker>
+            <summary>
+              切换身份
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+            </summary>
+            <div class="identity-popover">
+              <h2 id="identity-panel-title">选择登录身份</h2>
+              <p>选中身份后，下方登录界面会立即更新，不需要再次确认。</p>
+              <form id="identity-picker" method="post" action="{{ url_for('auth.identity') }}"
+                    data-role-sync-url="{{ url_for('auth.select_identity') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ next_target or '' }}">
+                <fieldset class="identity-options">
+                  <legend>登录身份</legend>
+                  {% for value, label in roles.items() %}
+                    <label class="identity-option">
+                      <input type="radio" name="role" value="{{ value }}"
+                             {% if role == value %}checked{% endif %} required>
+                      <span class="identity-option-copy">
+                        <strong>{{ label }}</strong>
+                        <small>{{ identity_config[value].intro }}</small>
+                      </span>
+                      <span class="identity-check" aria-hidden="true"></span>
+                    </label>
+                  {% endfor %}
+                </fieldset>
+                <noscript><button type="submit">使用此身份继续</button></noscript>
+              </form>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <div class="login-card">
+        <div class="role-chip" id="role-chip" aria-live="polite">{{ role_display }}</div>
+        <h2 id="login-title">欢迎回来</h2>
+        <p class="login-intro" id="login-intro">
+          {{ identity_config[role].intro if role else '请先在右上角选择登录身份。' }}
+        </p>
+
+        {% if guest_notice %}
+          <div class="guest-access-notice" role="status">
+            <span class="guest-access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"></path><path d="M12 10v4"></path><path d="M12 17h.01"></path></svg>
+            </span>
+            <span>
+              <strong>游客权限不足</strong>
+              <small>你可以先浏览首页了解平台；查看物品、发起申请、参与公益或进入管理工作区，需要登录或注册后使用。</small>
+            </span>
+          </div>
+        {% endif %}
+
+        <p id="role-required-notice" class="login-alert role-required-notice" role="status" {% if role %}hidden{% endif %}>
+          未选择身份，请先在右上角选择登录身份。
+        </p>
+
+        <div class="context-card" id="context-card">
+          <span class="context-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5"></path><path d="M5 10v9h14v-9"></path><path d="M9 19v-5h6v5"></path></svg>
+          </span>
+          <span>
+            <small id="context-label">
+              {{ identity_config[role].context_label if role else '身份状态' }}
+            </small>
+            <strong id="context-value">
+              {{ identity_config[role].context_text if role else '尚未选择登录身份' }}
+            </strong>
+            <a id="context-action" href="{{ identity_config[role].context_action_url if role else url_for('auth.student_context') }}"
+               {% if not role or not identity_config[role].context_action_url %}hidden{% endif %}>
+              {{ identity_config[role].context_action_label if role else '先选择学校与校区' }}
+            </a>
+          </span>
+        </div>
+
+        <p id="registration-guard-notice" class="login-alert registration-guard-notice" role="alert" hidden>
+          请先选择学校和校区
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="login-alerts" role="status">
+              {% for category, message in messages %}
+                <p class="login-alert login-alert-{{ category }}">{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form id="login-form" class="login-form" method="post" action="{{ url_for('auth.login') }}" data-role="{{ role or '' }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ next_target or '' }}">
+          {% if guest_notice %}<input type="hidden" name="guest" value="1">{% endif %}
+          <input type="hidden" name="role" id="selected-role" value="{{ role or '' }}">
+
+          <div class="form-field {% if field_errors.identifier %}has-error{% endif %}">
+            <label for="identifier" id="account-label">
+              {{ identity_config[role].account_label if role else '登录账号' }}
+            </label>
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg>
+              </span>
+              <input id="identifier" name="identifier" type="text" value="{{ identifier_value }}"
+                     autocomplete="username" required {% if not role %}disabled{% endif %}
+                     placeholder="{{ identity_config[role].account_placeholder if role else '选择身份后可输入账号' }}"
+                     aria-describedby="{{ 'err-identifier' if field_errors.identifier else '' }}">
+            </div>
+            {% if field_errors.identifier %}<p class="field-error" id="err-identifier">{{ field_errors.identifier }}</p>{% endif %}
+          </div>
+
+          <div class="form-field {% if field_errors.password %}has-error{% endif %}">
+            <label for="password">密码</label>
+            <div class="input-shell">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+              </span>
+              <input id="password" name="password" type="password" autocomplete="current-password" required {% if not role %}disabled{% endif %}
+                     placeholder="请输入密码"
+                     aria-describedby="{{ 'err-password' if field_errors.password else '' }}">
+              <button id="password-toggle" class="password-toggle" type="button"
+                      aria-label="显示密码" aria-controls="password" aria-pressed="false" {% if not role %}disabled{% endif %}>
+                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-5 9.5-5 9.5 5 9.5 5-3.4 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16"></path><path d="M9.5 6.3A10 10 0 0 1 12 7c6.1 0 9.5 5 9.5 5a14 14 0 0 1-2.1 2.4"></path><path d="M6.1 8.1C3.9 9.6 2.5 12 2.5 12s3.4 5 9.5 5c1.3 0 2.5-.2 3.6-.6"></path></svg>
+              </button>
+            </div>
+            {% if field_errors.password %}<p class="field-error" id="err-password">{{ field_errors.password }}</p>{% endif %}
+          </div>
+
+          {% if login_verification_enabled %}
+            <section class="security-verification security-verification--inline security-verification--{{ login_verification_mode }}"
+                     id="security-verification" data-mode="{{ login_verification_mode }}"
+                     aria-label="安全验证">
+              {% if login_verification_mode == "turnstile" %}
+                <div class="turnstile-shell">
+                  <div class="cf-turnstile"
+                       data-sitekey="{{ turnstile_site_key }}"
+                       data-action="login"
+                       data-language="zh-CN"
+                       data-theme="auto"
+                       data-size="flexible"
+                       data-appearance="always"
+                       data-retry="auto"
+                       data-retry-interval="3000"
+                       data-refresh-expired="auto"
+                       data-refresh-timeout="auto"
+                       data-error-callback="qingheTurnstileError"
+                       data-expired-callback="qingheTurnstileExpired"
+                       data-timeout-callback="qingheTurnstileTimeout"></div>
+                  <div class="turnstile-status" id="turnstile-status" role="status" aria-live="polite">
+                    <span class="turnstile-status__spinner" aria-hidden="true"></span>
+                    <span class="turnstile-status__copy">
+                      <strong>Cloudflare 安全验证</strong>
+                      <small id="turnstile-status-text">正在验证浏览器环境</small>
+                    </span>
+                    <svg class="turnstile-status__check" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m6.5 12.5 3.4 3.3 7.6-7.6"></path>
+                    </svg>
+                  </div>
+                </div>
+              {% else %}
+                <div class="local-verification">
+                  <div class="captcha-visual">
+                    <img id="login-captcha-image"
+                         src="{{ url_for('auth.login_captcha') }}"
+                         data-captcha-src="{{ url_for('auth.login_captcha') }}"
+                         width="240" height="80"
+                         alt="登录验证码图片，包含四个字符">
+                    <button id="captcha-refresh" class="captcha-refresh" type="button"
+                            aria-label="换一张验证码" title="换一张验证码">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 7v5h-5"></path>
+                        <path d="M4 17v-5h5"></path>
+                        <path d="M6.1 8.4A7 7 0 0 1 18 6l2 2"></path>
+                        <path d="M17.9 15.6A7 7 0 0 1 6 18l-2-2"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="captcha-answer">
+                    <label for="verification-answer">安全验证码</label>
+                    <input id="verification-answer" name="verification_answer" type="text"
+                           inputmode="text" autocomplete="off" autocapitalize="characters"
+                           spellcheck="false" maxlength="4" placeholder="4 位字符" required>
+                  </div>
+                </div>
+              {% endif %}
+              <p class="security-verification__hint">安全验证 · 防止自动化程序滥用</p>
+              <p class="security-verification__error" id="security-verification-error" role="alert"
+                 {% if not field_errors.verification %}hidden{% endif %}>
+                {{ field_errors.verification }}
+              </p>
+            </section>
+          {% endif %}
+
+          <div class="form-meta">
+            <label class="remember-control">
+              <input id="remember-account" name="remember_account" type="checkbox" value="1" {% if not role %}disabled{% endif %}>
+              <span>记住账号</span>
+            </label>
+            <span>忘记密码请联系平台管理员</span>
+          </div>
+
+          <button class="submit-button" type="submit" {% if not role %}disabled{% endif %}>
+            <span>进入青禾流转</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg>
+          </button>
+        </form>
+
+        <p class="login-footnote" id="login-footnote">
+          <span id="footnote-text">
+            {{ identity_config[role].footnote if role else '选择身份后可继续登录。' }}
+          </span>
+          <a id="footnote-link" href="{{ identity_config[role].footnote_url if role and identity_config[role].footnote_url else '#' }}"
+             {% if not role or not identity_config[role].footnote_url %}hidden{% endif %}>
+            {{ identity_config[role].footnote_link_label if role and identity_config[role].footnote_url else '' }}
+          </a>
+        </p>
+      </div>
+
+      <footer class="panel-footer">
+        <span>青禾流转 · 校园循环共享平台</span>
+        <span>仅限本校用户访问</span>
+      </footer>
+    </section>
+  </main>
+  <script type="application/json" id="identity-config">{{ identity_config | tojson }}</script>
+  {% if login_verification_enabled and login_verification_mode == "turnstile" %}
+    <script>
+      (() => {
+        const setStatus = (text) => {
+          window.qingheTurnstileIssue = text;
+          const node = document.getElementById("turnstile-status-text");
+          if (node) node.textContent = text;
+        };
+        window.qingheTurnstileError = () => setStatus("验证未完成，正在自动重试");
+        window.qingheTurnstileExpired = () => setStatus("验证已过期，正在重新验证");
+        window.qingheTurnstileTimeout = () => setStatus("验证超时，正在重新验证");
+      })();
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {% endif %}
+  <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
+</body>
+</html>

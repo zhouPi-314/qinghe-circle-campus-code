@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}我的物品 - 青禾流转{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="detail-head">
+    <div>
+      <h1>我的物品</h1>
+      <p class="page-lead">发布错了可以修改；没有进行中的申请时可以主动下架。</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('items.new_item') }}">发布新物品</a>
+  </div>
+  {% if items %}
+    <ul class="request-list">
+      {% for item in items %}
+        <li>
+          <a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a>
+          <span>{{ mode_labels.get(item.mode, item.mode) }}</span>
+          <span class="status-chip status-{{ item.status }}">{{ status_labels.get(item.status, item.status) }}</span>
+          <span class="timeline-time">{{ item.updated_at | local_dt }}</span>
+          <a href="{{ url_for('items.edit_item', item_id=item.id) }}">编辑</a>
+          {% if item.status == 'active' %}
+            <form method="post" action="{{ url_for('items.change_shelf', item_id=item.id) }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="off_shelf">
+              <button class="btn btn-ghost btn-compact" type="submit">下架</button>
+            </form>
+          {% elif item.status == 'off_shelf' %}
+            <form method="post" action="{{ url_for('items.change_shelf', item_id=item.id) }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="relist">
+              <button class="btn btn-ghost btn-compact" type="submit">重新上架</button>
+            </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="page-lead">你还没有发布物品。</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}青禾流转{% endblock %}</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qinghe.theme");
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
+      } catch (_error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-shell" data-auth-state="{{ 'authenticated' if g.current_user else 'guest' }}">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M12 29c1-10 8-17 18-18-1 10-8 17-18 18Z"></path>
+            <path d="M13 34c7-7 13-11 22-14"></path>
+            <path d="M17 35c5 1 10 0 15-3"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">青禾流转</span>
+          <span class="brand-sub">Qinghe Circle Campus</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false"
+              aria-controls="app-site-nav" aria-label="打开导航">
+        <svg class="nav-icon nav-icon-open" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="app-site-nav" aria-label="主要导航">
+        {% if g.current_user %}
+          <div class="nav-links">
+            <a class="nav-link" href="{{ url_for('main.index') }}">首页</a>
+            {% if g.current_user.is_student %}
+              <a class="nav-link" href="{{ url_for('items.discover') }}">物品发现</a>
+              <a class="nav-link" href="{{ url_for('items.my_items') }}">我的物品</a>
+              <a class="nav-link" href="{{ url_for('circulation.my_requests') }}">我的申请</a>
+              <a class="nav-link" href="{{ url_for('items.new_item') }}">发布物品</a>
+              <a class="nav-link" href="{{ url_for('charity.project_list') }}">公益项目</a>
+              <a class="nav-link" href="{{ url_for('messages.inbox') }}">私聊</a>
+              <a class="nav-link" href="{{ url_for('circulation.notifications') }}">通知</a>
+            {% elif g.current_user.is_station_manager %}
+              <a class="nav-link" href="{{ url_for('circulation.station_workbench') }}">站点工作台</a>
+              <a class="nav-link" href="{{ url_for('charity.project_list') }}">公益项目</a>
+              <a class="nav-link" href="{{ url_for('circulation.notifications') }}">通知</a>
+            {% elif g.current_user.is_platform_admin %}
+              <a class="nav-link" href="{{ url_for('admin.overview') }}">平台概览</a>
+              <a class="nav-link" href="{{ url_for('charity.project_list') }}">公益项目</a>
+              <a class="nav-link" href="{{ url_for('circulation.notifications') }}">通知</a>
+              <a class="nav-link" href="{{ url_for('admin.message_reports') }}">私聊举报</a>
+              <a class="nav-link" href="{{ url_for('admin.operations') }}">运维安全</a>
+            {% elif g.current_user.is_university_admin %}
+              <a class="nav-link" href="{{ url_for('admin.overview') }}">本校管理</a>
+              <a class="nav-link" href="{{ url_for('charity.project_list') }}">公益项目</a>
+              <a class="nav-link" href="{{ url_for('circulation.notifications') }}">通知</a>
+              <a class="nav-link" href="{{ url_for('admin.message_reports') }}">私聊举报</a>
+            {% endif %}
+          </div>
+          <div class="nav-actions">
+            <a class="nav-user" href="{{ url_for('me.profile') }}" title="查看个人资料">
+              {% set nav_avatar = avatar_url(g.current_user.avatar_object_key) %}
+              {% if nav_avatar %}
+                <img class="avatar avatar-nav" src="{{ nav_avatar }}" alt="">
+              {% else %}
+                <span class="avatar avatar-nav avatar-fallback" aria-hidden="true">{{ g.current_user.nickname[:1] }}</span>
+              {% endif %}
+              <span class="role-tag role-{{ g.current_user.role }}">{{ g.current_user.role_label }}</span>
+              <span>{{ g.current_user.nickname }}</span>
+            </a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+              </svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+              </svg>
+            </button>
+            <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-ghost btn-compact">退出</button>
+            </form>
+          </div>
+        {% else %}
+          <div class="nav-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+              </svg>
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+              </svg>
+            </button>
+            <a class="btn btn-primary btn-compact" href="{{ url_for('auth.login', guest=1) }}">登录 / 注册</a>
+          </div>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list" role="status">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-brandline">
+        <a class="footer-brand" href="{{ url_for('main.index') }}">青禾流转</a>
+        <p>让每一件好物，都在可信的校园关系里继续被需要。</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('items.discover') if g.current_user else url_for('main.index') }}">流转市场</a>
+        <a href="{{ url_for('charity.project_list') if g.current_user else url_for('main.index', _anchor='features') }}">公益循环</a>
+        <a href="{{ url_for('me.profile') if g.current_user else url_for('auth.login', guest=1) }}">账户与安全</a>
+      </div>
+      <p class="footer-copyright">© 2026 青禾流转 · 校园循环共享平台</p>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+</body>
+</html>

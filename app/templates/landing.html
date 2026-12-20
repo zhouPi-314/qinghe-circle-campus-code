@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="青禾流转校园物品共享、公益循环与绿色回收平台。">
+  <title>青禾流转 · 校园循环流转平台</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qinghe.theme");
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme =
+          saved === "dark" || saved === "light" ? saved : system;
+      } catch (_error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="landing-svg-sprite" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M20.5 3.5C12 3.2 5.2 7.6 4.2 14.6c-.3 2.1.4 4.1 1.7 5.5 1.4 1.4 3.4 2 5.5 1.7 7-1 11.4-7.8 11.1-16.1Z"></path>
+      <path d="M3.8 20.2c3.4-4.7 7.1-8.3 12.1-11.4"></path>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.6-3.6"></path>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9"></path>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path>
+      <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"></path>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="5" rx="1"></rect>
+      <path d="M5 13v8h14v-8M12 8v13M12 8H8.5A2.5 2.5 0 1 1 11 5.5zM12 8h3.5A2.5 2.5 0 1 0 13 5.5z"></path>
+    </symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24">
+      <path d="m7.4 5.2 2.1 3.6M4.7 12.5 2.9 15.6a2 2 0 0 0 1.7 3h4.8"></path>
+      <path d="M9.4 18.6 7 15.2M16.6 5.2l2.4 4.1M14.9 12.6l2.9-4.9a2 2 0 0 1 3.4 0l2.4 4.1"></path>
+      <path d="m18.4 8.3-3.8-1M12 11.2l-3.7-.6"></path>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+      <path d="m9 12 2 2 4-4"></path>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+    </symbol>
+    <symbol id="i-route" viewBox="0 0 24 24">
+      <circle cx="6" cy="19" r="3"></circle>
+      <circle cx="18" cy="5" r="3"></circle>
+      <path d="M8.5 17.5c1.8-3.2 4-3.8 7.5-3.5 2.2.2 3.4-.8 3.4-2.5"></path>
+    </symbol>
+    <symbol id="i-school" viewBox="0 0 24 24">
+      <path d="m12 3 10 5-10 5L2 8zM6 11v5M18 11v5M4 21h16M8 21v-4h8v4"></path>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="m12 3 1.3 4.1L17 9l-3.7 1.9L12 15l-1.3-4.1L7 9l3.7-1.9zM5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8zM19 14l.7 1.8 1.8.7-1.8.8L19 19l-.7-1.7-1.8-.8 1.8-.7z"></path>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+  </svg>
+
+  <header class="landing-header">
+    <div class="landing-container landing-header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="青禾流转首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="#i-leaf"></use></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">青禾流转</span>
+          <span class="brand-sub">QINGHE CIRCLE CAMPUS</span>
+        </span>
+      </a>
+
+      <nav class="landing-nav" id="landing-nav" aria-label="公开首页导航">
+        <a href="#top">首页</a>
+        <a href="#features">流转方式</a>
+        <a href="#solutions">公益循环</a>
+        <a href="#network">校园网络</a>
+        <a href="#trust">安全治理</a>
+        <a href="#guides">使用指南</a>
+      </nav>
+
+      <div class="landing-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
+          <svg class="icon icon-sm theme-icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="icon icon-sm theme-icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a class="landing-button landing-button--accent" href="{{ url_for('auth.login', guest=1) }}">
+          登录 / 注册
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false"
+                aria-controls="landing-nav" aria-label="打开导航">
+          <svg class="icon icon-sm nav-icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-sm nav-icon-close" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="landing-container hero-inner">
+        <div class="hero-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          CAMPUS CIRCULAR NETWORK · 同校可信流转
+        </div>
+        <h1>
+          <span class="hero-title-line">一站式<strong>校园循环</strong></span>
+          <span class="hero-title-line">流转平台</span>
+        </h1>
+        <p class="hero-copy">
+          把闲置物品从宿舍带到下一段故事。共享、交易、赠送与回收，在可信的校园范围内自然发生。
+        </p>
+        <form class="hero-search" method="get" action="{{ url_for('items.discover') }}">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <label class="sr-only" for="landing-search">搜索校园物品</label>
+          <input id="landing-search" name="q" type="search" placeholder="搜索教材、台灯、体育器材或公益项目">
+          <span class="search-shortcut" aria-hidden="true">Enter ↵</span>
+          <button class="landing-button landing-button--primary" type="submit" aria-label="开始寻找">
+            <span>开始寻找</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </form>
+        <div class="hero-tags" role="group" aria-label="热门搜索">
+          <a class="hero-tag" href="{{ url_for('items.discover', q='书籍教材') }}">书籍教材</a>
+          <a class="hero-tag" href="{{ url_for('items.discover', q='宿舍好物') }}">宿舍好物</a>
+          <a class="hero-tag" href="{{ url_for('items.discover', q='体育器材') }}">体育器材</a>
+          <a class="hero-tag" href="{{ url_for('charity.project_list') }}">公益捐赠</a>
+          <a class="hero-tag" href="{{ url_for('items.discover', mode='recycle') }}">绿色回收</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="features">
+      <div class="landing-container">
+        <div class="section-heading">
+          <h2>一站式 <strong>校园循环</strong>基础设施</h2>
+          <p>从身份与校区范围开始，把复杂的物品流转变成清楚、可信、可追踪的校园日常。</p>
+        </div>
+
+        <div class="product-shell">
+          <div class="product-tabs" role="tablist" aria-label="青禾核心能力">
+            <button class="product-tab" id="public-tab-market" type="button" role="tab"
+                    aria-selected="true" aria-controls="public-panel-market" tabindex="0"
+                    data-public-tab="market">流转市场</button>
+            <button class="product-tab" id="public-tab-charity" type="button" role="tab"
+                    aria-selected="false" aria-controls="public-panel-charity" tabindex="-1"
+                    data-public-tab="charity">公益循环</button>
+            <button class="product-tab" id="public-tab-campus" type="button" role="tab"
+                    aria-selected="false" aria-controls="public-panel-campus" tabindex="-1"
+                    data-public-tab="campus">校园站点</button>
+            <button class="product-tab" id="public-tab-governance" type="button" role="tab"
+                    aria-selected="false" aria-controls="public-panel-governance" tabindex="-1"
+                    data-public-tab="governance">治理保障</button>
+          </div>
+
+          <div class="product-panel is-active" id="public-panel-market" role="tabpanel"
+               aria-labelledby="public-tab-market" data-public-panel>
+            <div class="panel-copy">
+              <p class="panel-kicker">CAMPUS MARKET · 种类清楚，交接有据</p>
+              <h3>同校同学的物品，在可信范围内继续被需要</h3>
+              <p>覆盖共享借还、二手交易、免费赠送与绿色回收。搜索、筛选、申请、交接与归还都保留清楚的状态和下一步。</p>
+              <div class="mini-feature-grid">
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg></div>
+                  <b>4 种流转方式</b>
+                  <span>借、售、赠、回收都能找到合适入口</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg></div>
+                  <b>同校范围</b>
+                  <span>学校与校区隔离，减少无关信息干扰</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></div>
+                  <b>全链路留痕</b>
+                  <span>申请、交接、归还与争议都有记录</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></div>
+                  <b>站点协作</b>
+                  <span>校园站点承接验收、核验与回执</span>
+                </article>
+              </div>
+              <a class="panel-link" href="{{ url_for('items.discover') }}">
+                进入流转市场
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <div class="feature-stage" role="group" aria-label="物品流转状态演示">
+              <div class="stage-topline">
+                <span class="stage-label">LIVE ITEM · 同校流转中</span>
+                <span class="stage-status">状态实时可查</span>
+              </div>
+              <h4 class="stage-title">宿舍护眼台灯</h4>
+              <p class="stage-subtitle">主校区 · 九成新 · 可共享借还，今天更新</p>
+              <div class="item-stage">
+                <div class="item-orbit" aria-hidden="true"></div>
+                <div class="stage-chip stage-chip--one">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg>
+                  书籍继续被翻开
+                </div>
+                <div class="item-card-demo">
+                  <div class="demo-head">
+                    <span>物品编号 QH-2026-1208</span>
+                    <span class="demo-pill">可申请</span>
+                  </div>
+                  <div class="demo-item">
+                    <div class="demo-art"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>
+                    <div>
+                      <b>宿舍护眼台灯</b>
+                      <small>共享借还 · 约 7 天 · 东校区</small>
+                    </div>
+                  </div>
+                  <div class="demo-steps" role="group" aria-label="流转进度">
+                    <div class="demo-step is-done"><span>已发布</span></div>
+                    <div class="demo-step is-done"><span>待申请</span></div>
+                    <div class="demo-step is-current"><span>交接中</span></div>
+                    <div class="demo-step"><span>可归还</span></div>
+                  </div>
+                </div>
+                <div class="stage-chip stage-chip--two">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"></use></svg>
+                  交接记录已留痕
+                </div>
+              </div>
+              <div class="stage-stats">
+                <div class="stage-stat"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-school"></use></svg>仅同校可见</div>
+                <div class="stage-stat"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>下一步清楚</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="public-panel-charity" role="tabpanel"
+               aria-labelledby="public-tab-charity" data-public-panel hidden>
+            <div class="panel-copy">
+              <p class="panel-kicker">PUBLIC GOOD · 物资有去向，善意有回执</p>
+              <h3>从宿舍闲置到真实需要，每一步都被认真对待</h3>
+              <p>公益项目只接收实物物资。接收、核验、发放与脱敏回执形成完整闭环，让每次参与都有清楚去向。</p>
+              <div class="mini-feature-grid">
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+                  <b>实物募集</b><span>书籍、文具与生活物资，规则先说明</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                  <b>站点核验</b><span>数量、状态和接收时间逐项确认</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></div>
+                  <b>回执公示</b><span>展示物资去向，不公开敏感个人信息</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-recycle"></use></svg></div>
+                  <b>循环再利用</b><span>让物品价值继续，而不是提前结束</span>
+                </article>
+              </div>
+              <a class="panel-link" href="{{ url_for('charity.project_list') }}">
+                浏览公益项目
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <div class="feature-stage" role="group" aria-label="公益物资进度演示">
+              <div class="stage-topline">
+                <span class="stage-label">GOODWILL PROJECT · 实物募集</span>
+                <span class="stage-status">站点核验中</span>
+              </div>
+              <h4 class="stage-title">校园阅读包计划</h4>
+              <p class="stage-subtitle">公开信息仅展示项目进度与脱敏回执</p>
+              <div class="stage-circle">
+                <div><strong>76%</strong><span>目标物资进度示意</span></div>
+              </div>
+              <div class="status-lines status-lines--inverse">
+                <div class="status-line"><span>已核验课外读物</span><em>138 / 200 本</em></div>
+                <div class="status-line"><span>最近公开回执</span><em>已公示</em></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="public-panel-campus" role="tabpanel"
+               aria-labelledby="public-tab-campus" data-public-panel hidden>
+            <div class="panel-copy">
+              <p class="panel-kicker">CAMPUS NETWORK · 学校、校区与站点相连</p>
+              <h3>让每一次交接都发生在真实、可信的校园坐标里</h3>
+              <p>学生先选择学校与校区，流转信息只在校内范围可见。校园站点承接回收验收、公益物资核验与回执登记。</p>
+              <div class="mini-feature-grid">
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg></div>
+                  <b>学校与校区</b><span>先确认校园坐标，再进入流转空间</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></div>
+                  <b>同校身份</b><span>校园名单校验，降低陌生交易风险</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+                  <b>站点责任</b><span>到站、验收、核验都有明确操作人</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></div>
+                  <b>时间可查</b><span>关键状态带时间，减少口头对账</span>
+                </article>
+              </div>
+              <a class="panel-link" href="{{ url_for('auth.login', guest=1) }}">
+                登录后选择校园
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <div class="feature-stage" role="group" aria-label="校园流转节点演示">
+              <div class="stage-topline">
+                <span class="stage-label">CAMPUS MAP · 校园坐标网络</span>
+                <span class="stage-status">同校可见</span>
+              </div>
+              <h4 class="stage-title">从发布到交接，只走校园里的路</h4>
+              <p class="stage-subtitle">学校、校区、发布者与校园站点共同构成一条可信路径。</p>
+              <div class="trust-network">
+                <div class="trust-ring">
+                  <div class="trust-core"><svg class="icon"><use href="#i-leaf"></use></svg></div>
+                </div>
+                <span class="trust-node trust-node--a"><svg class="icon icon-sm"><use href="#i-school"></use></svg>主校区</span>
+                <span class="trust-node trust-node--b"><svg class="icon icon-sm"><use href="#i-package"></use></svg>物品发布</span>
+                <span class="trust-node trust-node--c"><svg class="icon icon-sm"><use href="#i-check"></use></svg>校园站点</span>
+                <span class="trust-node trust-node--d"><svg class="icon icon-sm"><use href="#i-heart"></use></svg>公益核验</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="public-panel-governance" role="tabpanel"
+               aria-labelledby="public-tab-governance" data-public-panel hidden>
+            <div class="panel-copy">
+              <p class="panel-kicker">TRUST & SAFETY · 权限、边界与留痕</p>
+              <h3>安全不是一句口号，而是每个状态的动作边界</h3>
+              <p>身份、角色、数据范围与关键操作统一受控。平台管理员、校级管理员和校园站点各司其职，关键动作进入审计记录。</p>
+              <div class="mini-feature-grid">
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></div>
+                  <b>角色清晰</b><span>学生、站点、校级与平台角色分开授权</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-school"></use></svg></div>
+                  <b>范围隔离</b><span>跨校数据不可见，管理范围可复核</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></div>
+                  <b>关键留痕</b><span>争议、审核与临时操作都有审计依据</span>
+                </article>
+                <article class="mini-feature">
+                  <div class="mini-feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+                  <b>隐私优先</b><span>敏感字段最小化展示，回执主动脱敏</span>
+                </article>
+              </div>
+              <a class="panel-link" href="{{ url_for('auth.login', guest=1) }}">
+                登录后进入工作区
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <div class="feature-stage" role="group" aria-label="操作审计记录演示">
+              <div class="stage-topline">
+                <span class="stage-label">AUDIT TRAIL · 关键操作留痕</span>
+                <span class="stage-status">仅授权角色可见</span>
+              </div>
+              <h4 class="stage-title">每一次关键操作，都有依据</h4>
+              <p class="stage-subtitle">状态变化不只告诉用户发生了什么，也回答由谁、何时、在哪个范围发生。</p>
+              <div class="audit-list">
+                <div class="audit-row"><strong>物品发布</strong><br><small>学生 · 主校区 · 12:08</small></div>
+                <div class="audit-row"><strong>申请进入交接</strong><br><small>同校学生 · 交接记录已生成</small></div>
+                <div class="audit-row"><strong>校园站点核验</strong><br><small>公益管理员 · 物资状态已确认</small></div>
+                <div class="audit-row"><strong>脱敏回执公示</strong><br><small>平台规则校验通过 · 不展示个人信息</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section landing-section--soft" id="solutions">
+      <div class="landing-container">
+        <div class="section-heading">
+          <h2>让共享、公益与校园治理<br>形成一条清楚的路</h2>
+          <p>从同学之间的一次借用，到公益物资的核验与回执，青禾把每次流转放进可信的校园关系里。</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card capability-card--dark">
+            <span class="capability-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>CAMPUS CIRCULATION</span>
+            <h3>同校共享流转</h3>
+            <p>先看见同校物品，再决定借用、购买、接收或送站回收。每一步只展示当前最有用的信息。</p>
+            <a class="capability-link" href="{{ url_for('items.discover') }}">
+              体验流转市场 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <div class="capability-art capability-art--items" aria-hidden="true">
+              <div class="art-item"><svg class="icon"><use href="#i-book"></use></svg><b>高等数学教材</b><small>东校区 · 九成新</small></div>
+              <div class="art-item"><svg class="icon"><use href="#i-sparkles"></use></svg><b>宿舍护眼台灯</b><small>共享借还 · 约 7 天</small></div>
+            </div>
+          </article>
+          <article class="capability-card capability-card--blue">
+            <span class="capability-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-heart"></use></svg>PUBLIC GOOD LOOP</span>
+            <h3>公益物资协作</h3>
+            <p>把闲置物资与真实需要连接起来。募集进度、站点核验和公开回执形成可以被理解的完整链路。</p>
+            <a class="capability-link" href="{{ url_for('charity.project_list') }}">
+              浏览公益项目 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+            </a>
+            <div class="capability-art" aria-hidden="true">
+              <div class="heart-tile"><svg class="icon"><use href="#i-heart"></use></svg></div>
+            </div>
+          </article>
+          <div class="governance-stack">
+            <article class="governance-card">
+              <small>ITEM PUBLISH</small><b>发布闲置</b>
+              <p>用结构化信息说明成色、方式、校区和可用时间。</p>
+            </article>
+            <article class="governance-card">
+              <small>STATION REVIEW</small><b>站点核验</b>
+              <p>回收验收与公益物资接收在同一个工作台中完成。</p>
+            </article>
+            <article class="governance-card">
+              <small>TRUST RECORD</small><b>治理留痕</b>
+              <p>关键动作进入审计，权限边界与数据范围可复核。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" id="network">
+      <div class="landing-container">
+        <div class="section-heading">
+          <h2>从发布到回收<br>每一步都有清楚的去向</h2>
+          <p>不是把所有功能堆在一起，而是让每件物品在不同阶段都得到最合适的界面和信息。</p>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card bento-card--main">
+            <div class="bento-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-school"></use></svg></div>
+            <h3>可信校园网络</h3>
+            <p>学校、校区、学生与站点在同一个范围内协作。发布者知道物品会被谁看见，参与者知道下一步该找谁。</p>
+            <div class="trust-network" aria-hidden="true">
+              <div class="trust-ring"><div class="trust-core"><svg class="icon"><use href="#i-leaf"></use></svg></div></div>
+              <span class="trust-node trust-node--a"><svg class="icon icon-sm"><use href="#i-users"></use></svg>同校学生</span>
+              <span class="trust-node trust-node--b"><svg class="icon icon-sm"><use href="#i-package"></use></svg>物品发布</span>
+              <span class="trust-node trust-node--c"><svg class="icon icon-sm"><use href="#i-check"></use></svg>校园站点</span>
+              <span class="trust-node trust-node--d"><svg class="icon icon-sm"><use href="#i-heart"></use></svg>公益回执</span>
+            </div>
+          </article>
+          <article class="bento-card">
+            <div class="bento-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-package"></use></svg></div>
+            <h3>发布物品</h3>
+            <p>说明成色、流转方式、所在校区和可用时间。</p>
+            <div class="status-lines" aria-hidden="true">
+              <div class="status-line"><span>高等数学教材</span><em>九成新</em></div>
+              <div class="status-line"><span>东校区</span><em>免费赠送</em></div>
+            </div>
+          </article>
+          <article class="bento-card">
+            <div class="bento-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-route"></use></svg></div>
+            <h3>状态追踪</h3>
+            <p>从申请到归还，用中文状态和时间说明下一步。</p>
+            <div class="status-lines" aria-hidden="true">
+              <div class="status-line"><span>申请已接受</span><em>已完成</em></div>
+              <div class="status-line"><span>等待交接</span><em>今天 18:30</em></div>
+            </div>
+          </article>
+          <article class="bento-card">
+            <div class="bento-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-heart"></use></svg></div>
+            <h3>公益回执</h3>
+            <p>用脱敏信息说明物资去向，保护个人隐私。</p>
+          </article>
+          <article class="bento-card">
+            <div class="bento-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+            <h3>权限边界</h3>
+            <p>学生、站点、校级与平台角色各司其职。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section landing-section--soft" id="trust">
+      <div class="landing-container">
+        <div class="section-heading">
+          <h2>可信的校园循环能力，真实的资源价值</h2>
+          <p>用明确的范围、可追溯的状态和持续的站点协作，让校园共享不只是“发一条消息”。</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>141</strong><span>所高校基础数据</span></div>
+          <div class="metric"><strong>4</strong><span>类校园流转方式</span></div>
+          <div class="metric"><strong>4</strong><span>类身份入口</span></div>
+          <div class="metric"><strong>100%</strong><span>同校数据边界</span></div>
+        </div>
+        <div class="university-wall" role="list" aria-label="四川高校基础数据示例">
+          <div class="university" role="listitem"><div><b>四川大学</b><small>SICHUAN UNIVERSITY</small></div></div>
+          <div class="university" role="listitem"><div><b>电子科技大学</b><small>UESTC</small></div></div>
+          <div class="university" role="listitem"><div><b>西南交通大学</b><small>SOUTHWEST JIAOTONG</small></div></div>
+          <div class="university" role="listitem"><div><b>西南财经大学</b><small>SWUFE</small></div></div>
+          <div class="university" role="listitem"><div><b>四川农业大学</b><small>SICAU</small></div></div>
+          <div class="university" role="listitem"><div><b>成都理工大学</b><small>CDUT</small></div></div>
+          <div class="university" role="listitem"><div><b>西南石油大学</b><small>SWPU</small></div></div>
+          <div class="university" role="listitem"><div><b>成都中医药大学</b><small>CDUTCM</small></div></div>
+          <div class="university" role="listitem"><div><b>四川师范大学</b><small>SICNU</small></div></div>
+          <div class="university" role="listitem"><div><b>西南民族大学</b><small>SWUN</small></div></div>
+        </div>
+        <p class="landing-note">高校名称仅用于展示当前基础数据形态，不表示合作或背书。</p>
+      </div>
+    </section>
+
+    <section class="landing-section" id="guides">
+      <div class="landing-container">
+        <div class="section-heading">
+          <h2>新手使用 <strong>青禾流转</strong></h2>
+          <p>先了解规则，再开始第一件物品的流转。</p>
+        </div>
+        <div class="guide-grid">
+          <section>
+            <div class="guide-head">
+              <h3>开始流转</h3>
+              <a class="guide-more" href="{{ url_for('items.discover') }}" aria-label="进入物品发现">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <a class="guide-item" href="{{ url_for('items.discover') }}">怎么发布一件更容易被接手的闲置？</a>
+            <a class="guide-item" href="{{ url_for('items.discover') }}">共享借还和二手交易，该怎么选？</a>
+            <a class="guide-item" href="{{ url_for('items.discover') }}">校区范围与交接地点的选择建议</a>
+          </section>
+          <section>
+            <div class="guide-head">
+              <h3>安全与规则</h3>
+              <a class="guide-more" href="{{ url_for('auth.login', guest=1) }}" aria-label="登录查看完整规则">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <a class="guide-item" href="{{ url_for('auth.login', guest=1) }}">同校身份和数据隔离如何生效</a>
+            <a class="guide-item" href="{{ url_for('auth.login', guest=1) }}">交接码、归还与争议处理流程</a>
+            <a class="guide-item" href="{{ url_for('auth.login', guest=1) }}">隐私信息为什么只展示脱敏结果</a>
+          </section>
+          <section>
+            <div class="guide-head">
+              <h3>公益循环</h3>
+              <a class="guide-more" href="{{ url_for('charity.project_list') }}" aria-label="浏览公益项目">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+            <a class="guide-item" href="{{ url_for('charity.project_list') }}">实物捐赠为什么要经过站点核验</a>
+            <a class="guide-item" href="{{ url_for('charity.project_list') }}">公益项目进度如何计算</a>
+            <a class="guide-item" href="{{ url_for('charity.project_list') }}">公开回执包含哪些信息</a>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="cta">
+      <div class="landing-container">
+        <h2>让闲置继续被需要<br>让善意有迹可循</h2>
+        <p>从一本书、一盏台灯到一次公益捐赠，青禾让校园里的每一次流转更轻、更清楚。</p>
+        <div class="cta-actions">
+          <a class="landing-button landing-button--primary" href="{{ url_for('auth.login', guest=1) }}">
+            登录或注册
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="landing-button landing-button--light" href="#features">了解平台功能</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="{{ url_for('main.index') }}" aria-label="返回青禾流转首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg class="icon"><use href="#i-leaf"></use></svg>
+            </span>
+            <span class="brand-copy">
+              <span class="brand-name">青禾流转</span>
+              <span class="brand-sub">QINGHE CIRCLE CAMPUS</span>
+            </span>
+          </a>
+          <p>校园物品共享流转与绿色回收平台。让每件好物都遇见下一位需要的人。</p>
+        </div>
+        <div class="footer-column">
+          <h4>产品服务</h4>
+          <a href="{{ url_for('items.discover') }}">流转市场</a>
+          <a href="{{ url_for('charity.project_list') }}">公益项目</a>
+          <a href="{{ url_for('auth.login', guest=1) }}">校园站点</a>
+          <a href="{{ url_for('auth.login', guest=1) }}">治理保障</a>
+        </div>
+        <div class="footer-column">
+          <h4>用户支持</h4>
+          <a href="#guides">使用指南</a>
+          <a href="#features">功能说明</a>
+          <a href="{{ url_for('auth.login', guest=1) }}">登录与注册</a>
+          <a href="{{ url_for('auth.login', guest=1) }}">联系平台</a>
+        </div>
+        <div class="footer-column">
+          <h4>关于青禾</h4>
+          <a href="#top">平台介绍</a>
+          <a href="#trust">数据与隐私</a>
+          <a href="#network">循环网络</a>
+          <a href="{{ url_for('auth.login', guest=1) }}">课程项目说明</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 青禾流转 · 校园循环共享平台</span>
+        <div class="footer-bottom-links">
+          <a href="#trust">隐私与安全</a>
+          <a href="#guides">使用说明</a>
+          <a href="#top">回到顶部</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/landing.js') }}" defer></script>
+</body>
+</html>

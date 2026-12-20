@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}个人资料 - 青禾流转{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>个人资料</h1>
+  <p class="page-lead">学生昵称使用名单全名，头像仅供校内身份展示。</p>
+  <div class="profile-avatar-row">
+    {% set current_avatar = avatar_url(user.avatar_object_key) %}
+    {% if current_avatar %}
+      <img class="avatar avatar-large" src="{{ current_avatar }}" alt="{{ user.nickname }}的头像">
+    {% else %}
+      <span class="avatar avatar-large avatar-fallback" aria-hidden="true">{{ user.nickname[:1] }}</span>
+    {% endif %}
+    <div>
+      <form method="post" action="{{ url_for('me.update_avatar') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="field-label" for="avatar">上传头像</label>
+        <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <p class="field-help">JPEG、PNG 或 WebP，不超过 2 MB。</p>
+        <button class="btn btn-primary btn-compact" type="submit">保存头像</button>
+      </form>
+      {% if user.avatar_object_key %}
+        <form method="post" action="{{ url_for('me.remove_avatar') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-compact" type="submit">移除头像</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  <dl class="profile-list">
+    <div><dt>姓名</dt><dd>{{ user.nickname }}</dd></div>
+    <div><dt>角色</dt><dd><span class="role-tag role-{{ user.role }}">{{ user.role_label }}</span></dd></div>
+    {% if placement %}
+      <div><dt>学院</dt><dd><span class="role-tag">{{ placement.college_name }}</span></dd></div>
+      <div><dt>专业</dt><dd><span class="role-tag">{{ placement.major_name }}</span></dd></div>
+    {% endif %}
+    <div><dt>登录账号</dt><dd>{{ account }}</dd></div>
+  </dl>
+  <p><a class="btn btn-ghost" href="{{ url_for('me.password') }}">修改密码</a></p>
+</section>
+{% endblock %}

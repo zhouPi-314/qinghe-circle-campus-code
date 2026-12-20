@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}站点工作台 - 青禾流转{% endblock %}
+{% block content %}
+<section class="card module-hero">
+  <div>
+    <p class="home-kicker">CAMPUS STATION</p>
+    <h1>站点工作台</h1>
+    <p class="page-lead">授权站点：{{ stations | map(attribute='name') | join('、') if stations else '暂无授权站点' }}</p>
+  </div>
+  <div class="module-hero-meta">
+    <span class="module-meta-chip">回收验收</span>
+    <span class="module-meta-chip">公益核验</span>
+    <span class="module-meta-chip">回执登记</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="module-section-head">
+    <h2>今日站点任务</h2>
+    <p>只显示当前授权站点范围内的待处理事项。</p>
+  </div>
+  <div class="management-grid">
+    <a class="management-card" href="{{ url_for('charity.station_recycling') }}">
+      <strong>回收验收</strong>
+      <span>确认物品是否符合回收条件，并记录验收结果。</span>
+      <b>{{ pending_recycles | length }} 条待处理</b>
+    </a>
+    <a class="management-card" href="{{ url_for('charity.station_donations') }}">
+      <strong>公益核验</strong>
+      <span>核对捐赠数量、物资状态与接收时间。</span>
+      <b>{{ pending_donations | length }} 条待核验</b>
+    </a>
+    <a class="management-card" href="{{ url_for('charity.new_receipt') }}">
+      <strong>公益回执登记</strong>
+      <span>按脱敏规则登记物资去向并发布公开回执。</span>
+      <b>进入登记</b>
+    </a>
+  </div>
+</section>
+{% endblock %}

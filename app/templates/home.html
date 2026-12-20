@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}首页 - 青禾流转{% endblock %}
+{% block content %}
+<section class="card home-hero">
+  <div class="home-hero-copy">
+    <p class="home-kicker">CAMPUS CIRCULAR NETWORK</p>
+    <h1>你好，{{ user.nickname }}</h1>
+    <p class="home-role-line">
+      当前身份
+      <span class="role-tag role-{{ user.role }}">{{ user.role_label }}</span>
+    </p>
+    <p class="home-lead">
+      让闲置在同校同学之间继续被需要，也让每一次交接都有清楚的去向。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('items.discover') }}">
+        浏览本校物品
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <a class="btn btn-ghost" href="{{ url_for('items.new_item') }}">发布闲置</a>
+    </div>
+    <div class="home-trust-row" role="group" aria-label="平台保障">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8"></path></svg>同校范围</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>状态留痕</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4-7-10a4 4 0 0 1 7-2.3A4 4 0 0 1 19 11c0 6-7 10-7 10Z"></path></svg>公益回执</span>
+    </div>
+  </div>
+  <div class="home-orbit" aria-hidden="true">
+    <div class="home-orbit-ring"></div>
+    <div class="home-orbit-core">
+      <svg viewBox="0 0 48 48">
+        <path d="M12 29c1-10 8-17 18-18-1 10-8 17-18 18Z"></path>
+        <path d="M13 34c7-7 13-11 22-14"></path>
+        <path d="M17 35c5 1 10 0 15-3"></path>
+      </svg>
+      <strong>循环继续</strong>
+      <span>共享 · 流转 · 再利用</span>
+    </div>
+    <span class="home-orbit-node node-one">书籍教材</span>
+    <span class="home-orbit-node node-two">生活用品</span>
+    <span class="home-orbit-node node-three">公益项目</span>
+  </div>
+</section>
+
+<section class="card home-command-center">
+  <div class="home-section-head">
+    <div>
+      <p class="home-kicker">QUICK START</p>
+      <h2>今天从哪里开始</h2>
+    </div>
+    <p>常用入口集中在这里，下一步更清楚。</p>
+  </div>
+  <div class="home-action-grid">
+    <a class="home-action-card" href="{{ url_for('items.discover') }}">
+      <span class="home-action-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+      </span>
+      <span><strong>物品发现</strong><small>浏览本校可共享的教材、器材与生活用品。</small></span>
+      <svg class="home-action-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+    </a>
+    <a class="home-action-card" href="{{ url_for('circulation.my_requests') }}">
+      <span class="home-action-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </span>
+      <span><strong>我的申请</strong><small>跟进申请、交接、归还与争议进度。</small></span>
+      <svg class="home-action-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+    </a>
+    <a class="home-action-card" href="{{ url_for('circulation.notifications') }}">
+      <span class="home-action-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg>
+      </span>
+      <span><strong>站内通知</strong><small>查看申请结果、交接提醒和状态变化。</small></span>
+      <svg class="home-action-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+    </a>
+    <a class="home-action-card" href="{{ url_for('charity.project_list') }}">
+      <span class="home-action-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4-7-10a4 4 0 0 1 7-2.3A4 4 0 0 1 19 11c0 6-7 10-7 10Z"></path></svg>
+      </span>
+      <span><strong>公益项目</strong><small>了解实物募集进度与已公示的脱敏回执。</small></span>
+      <svg class="home-action-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+    </a>
+  </div>
+</section>
+
+<div class="home-lower-grid">
+  <section class="card home-status-card">
+    <div class="home-section-head">
+      <div>
+        <p class="home-kicker">CIRCULATION STATUS</p>
+        <h2>流转状态一眼看懂</h2>
+      </div>
+      <a class="home-text-link" href="{{ url_for('circulation.my_requests') }}">查看申请</a>
+    </div>
+    <ol class="home-flow-steps">
+      <li><span>01</span><strong>申请</strong><small>确认物品与流转方式</small></li>
+      <li><span>02</span><strong>交接</strong><small>使用一次性交接码</small></li>
+      <li><span>03</span><strong>归还 / 验收</strong><small>状态与时间全程留痕</small></li>
+    </ol>
+  </section>
+  <section class="card home-public-card">
+    <div class="home-section-head">
+      <div>
+        <p class="home-kicker">PUBLIC GOOD</p>
+        <h2>让善意清楚抵达</h2>
+      </div>
+      <a class="home-text-link" href="{{ url_for('charity.project_list') }}">浏览公益</a>
+    </div>
+    <div class="home-public-list">
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8"></path></svg><span><strong>实物捐赠</strong><small>只接收可核验的校园物资</small></span></p>
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg><span><strong>站点核验</strong><small>数量、状态与接收时间可追溯</small></span></p>
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span><strong>脱敏回执</strong><small>公开去向，不公开个人敏感信息</small></span></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

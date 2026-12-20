@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}公益项目 - 青禾流转{% endblock %}
+{% block content %}
+<section class="card module-hero">
+  <div>
+    <p class="home-kicker">PUBLIC GOOD LOOP</p>
+    <h1>公益项目</h1>
+    <p class="page-lead">每一份小小善意，都有清楚的去向。实物捐赠须经站点核验后计入进度，不接收真实资金。</p>
+  </div>
+  <div class="module-hero-meta">
+    <span class="module-meta-chip">实物募集</span>
+    <span class="module-meta-chip">站点核验</span>
+    <span class="module-meta-chip">脱敏回执</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="module-section-head">
+    <h2>正在进行</h2>
+    <p>募集数量只统计已经通过站点核验的物资。</p>
+  </div>
+  {% if projects %}
+    <div class="project-list">
+      {% for project in projects %}
+        <article class="project-card">
+          <div class="project-card-head">
+            <div>
+              <h3><a href="{{ url_for('charity.project_detail', project_id=project.id) }}">{{ project.title }}</a></h3>
+              <p class="project-meta">接收组织：{{ project.recipient_org }} · 截止：{{ project.deadline | local_dt }}</p>
+            </div>
+            <span class="status-chip status-{{ project.status }}">{{ '募集中' if project.status == 'active' else '已完成' }}</span>
+          </div>
+          {% for need in progress[project.id] %}
+            <div class="need-row">
+              <span><strong>{{ need.item_name }}</strong></span>
+              <progress class="progress-meter" value="{{ need.accepted_quantity }}" max="{{ need.target_quantity }}">
+                {{ need.accepted_quantity }} / {{ need.target_quantity }}
+              </progress>
+              <span>{{ need.accepted_quantity }} / {{ need.target_quantity }} {{ need.unit }}
+                {% if need.accepted_quantity >= need.target_quantity %}<span class="status-completed">已满足</span>{% endif %}
+              </span>
+            </div>
+          {% endfor %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="page-lead">暂无募集中项目。</p>
+  {% endif %}
+</section>
+{% endblock %}

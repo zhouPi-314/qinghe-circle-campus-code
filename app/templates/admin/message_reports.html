@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}私聊举报 - 青禾流转{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">内容治理</p>
+    <h1>私聊举报</h1>
+    <p class="page-lead">管理员只看到用户举报所指向的单条消息，不进入未举报的私聊。</p>
+  </div>
+</section>
+
+<nav class="inline-actions" aria-label="举报状态筛选">
+  {% for value, label in [('open', '待处理'), ('resolved', '已处理'), ('dismissed', '已驳回'), ('all', '全部')] %}
+    <a class="btn btn-ghost btn-compact" href="{{ url_for('admin.message_reports', status=value) }}"
+       {% if selected_status == value %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+{% for row in reports %}
+  {% set item = row.report %}
+  <article class="card report-card">
+    <div class="detail-head">
+      <h2>举报 #{{ item.id }} · {{ row.reason_label }}</h2>
+      <span class="badge">{{ {'open':'待处理','resolved':'已处理','dismissed':'已驳回'}.get(item.status, item.status) }}</span>
+    </div>
+    <p class="metadata">提交时间：{{ item.created_at|local_dt }} · 消息编号：{{ item.message_id }}</p>
+    <blockquote class="reported-message">{{ row.message_body }}</blockquote>
+    {% if item.detail %}<p>举报补充：{{ item.detail }}</p>{% endif %}
+    {% if item.status == 'open' %}
+      <form method="post" action="{{ url_for('admin.resolve_message_report', report_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-field">
+          <label for="note-{{ item.id }}">处理说明（必填）</label>
+          <textarea id="note-{{ item.id }}" name="note" rows="2" maxlength="500" required></textarea>
+        </div>
+        <div class="inline-actions">
+          <button class="btn btn-primary" name="decision" value="resolved" type="submit">确认处理</button>
+          <button class="btn btn-ghost" name="decision" value="dismissed" type="submit">驳回举报</button>
+        </div>
+      </form>
+    {% else %}
+      <p><strong>处理说明：</strong>{{ item.resolution_note }}</p>
+      <p class="metadata">{{ item.reviewed_at|local_dt }}</p>
+    {% endif %}
+  </article>
+{% else %}
+  <section class="card empty-state">
+    <h2>当前没有符合筛选条件的举报</h2>
+    <p>这不代表所有历史私聊均已被检查；管理员只处理用户主动提交的举报。</p>
+  </section>
+{% endfor %}
+{% endblock %}
