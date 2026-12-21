@@ -151,7 +151,7 @@
               {% for uni in universities %}
                 <option value="{{ uni.id }}" data-name="{{ uni.name }} {{ uni.city }}"
                         {% if selected_university_id == uni.id %}selected{% endif %}>
-                  {{ uni.name }}（{{ uni.city }} · {{ '本科' if uni.education_level == 'undergraduate' else '专科' }}）
+                  {{ uni.name }}（{{ uni.city }}）
                 </option>
               {% endfor %}
             </select>
