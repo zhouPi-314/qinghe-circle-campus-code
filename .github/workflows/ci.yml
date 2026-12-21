@@ -30,7 +30,11 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable
       SECRET_KEY: ci-only-secret-key-that-is-longer-than-thirty-two-characters
-      SMS_PROVIDER: mock
+      SMS_PROVIDER: aliyun_pnvs
+      ALIBABA_CLOUD_ACCESS_KEY_ID: ci-placeholder-access-key
+      ALIBABA_CLOUD_ACCESS_KEY_SECRET: ci-placeholder-access-secret
+      ALIYUN_PNVS_SIGN_NAME: ci-placeholder-sign
+      ALIYUN_PNVS_TEMPLATE_CODE: ci-placeholder-template
 
     steps:
       - uses: actions/checkout@v4
