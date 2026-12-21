@@ -27,6 +27,5 @@ jobs:
         run: |
           $log = "D:\AI-Toolbox\qinghe-public-e2e-last.log"
           $script = Get-Content -Raw -Encoding utf8 tools/public_e2e_browser_use.py
-          $script | & "D:\AI-Toolbox\BrowserUse\scripts\Invoke-BrowserUse.ps1" -Mode A *>&1 |
-            Tee-Object -FilePath $log
+          $script | & "D:\AI-Toolbox\BrowserUse\scripts\Invoke-BrowserUse.ps1" -Mode A 2>&1 | Tee-Object -FilePath $log
           exit $LASTEXITCODE
