@@ -18,10 +18,16 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Sync persistent public test harness
+        shell: powershell
+        run: |
+          $repo = "D:\AI-Toolbox\qinghe-public-e2e-repo"
+          git -C $repo fetch origin main
+          git -C $repo merge --ff-only origin/main
 
       - name: Install Edge automation dependency
         shell: powershell
+        working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
         run: |
           python -c "import playwright"
           if ($LASTEXITCODE -ne 0) {
@@ -35,14 +41,8 @@ jobs:
           QINGHE_E2E_HEADLESS: "0"
           PYTHONUNBUFFERED: "1"
         shell: powershell
+        working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
         run: |
-          python tools/public_e2e_smoke.py *>&1 | Tee-Object -FilePath public-e2e.log
+          $log = "D:\AI-Toolbox\qinghe-public-e2e-last.log"
+          python tools/public_e2e_smoke.py *>&1 | Tee-Object -FilePath $log
           exit $LASTEXITCODE
-
-      - name: Upload public E2E log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: public-e2e-log
-          path: public-e2e.log
-          if-no-files-found: ignore
