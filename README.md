@@ -14,7 +14,7 @@
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
 [![Online](https://img.shields.io/badge/status-online-2EA44F)](https://qinghecircle.dpdns.org)
 
-[**在线体验**](https://qinghecircle.dpdns.org) ·
+[**官方网站**](https://qinghecircle.dpdns.org) ·
 [**GitHub**](https://github.com/zhouPi-314/qinghe-circle-campus-code) ·
 [**问题反馈**](https://github.com/zhouPi-314/qinghe-circle-campus-code/issues) ·
 [**许可证**](LICENSE)
