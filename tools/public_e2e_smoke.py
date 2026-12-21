@@ -140,9 +140,9 @@ class PublicE2E:
         page.goto(f"{self.base_url}/auth/login", wait_until="domcontentloaded")
         self._require_login_form(page)
         token = page.locator('form#login-form [name="csrf_token"]').input_value()
-        page.evaluate(
+        status = page.evaluate(
             """async token => {
-                await fetch("/auth/select-role", {
+                const response = await fetch("/auth/select-role", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-www-form-urlencoded",
@@ -150,10 +150,17 @@ class PublicE2E:
                     },
                     body: new URLSearchParams({csrf_token: token, role: "student"}),
                 });
+                return response.status;
             }""",
             token,
         )
+        _require(status == 200, f"公开注册入口无法选择学生身份：HTTP {status}")
         page.goto(f"{self.base_url}/auth/student-context", wait_until="domcontentloaded")
+        if not page.locator("#university_id").count():
+            body = page.locator("body").inner_text()[:300].replace("\n", " ")
+            raise RuntimeError(
+                f"公网学校上下文未加载：{page.url} | {page.title()} | {body}"
+            )
         body = page.locator("body").inner_text()
         _require("本科" not in body and "专科" not in body, "学校选择仍显示本专科标签")
         selected = page.evaluate(
