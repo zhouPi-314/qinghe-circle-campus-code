@@ -61,6 +61,7 @@ class PublicE2E:
     ) -> Page:
         _, page = self.context()
         page.goto(f"{self.base_url}/auth/login", wait_until="domcontentloaded")
+        self._require_login_form(page)
         token = page.locator('form#login-form [name="csrf_token"]').input_value()
         status = page.evaluate(
             """async ({token, role}) => {
@@ -127,9 +128,17 @@ class PublicE2E:
             timeout=90_000,
         )
 
+    @staticmethod
+    def _require_login_form(page: Page) -> None:
+        if page.locator("form#login-form").count():
+            return
+        body = page.locator("body").inner_text()[:300].replace("\n", " ")
+        raise RuntimeError(f"公网登录页未加载：{page.url} | {page.title()} | {body}")
+
     def registration_form_is_public(self) -> None:
         _, page = self.context()
         page.goto(f"{self.base_url}/auth/login", wait_until="domcontentloaded")
+        self._require_login_form(page)
         token = page.locator('form#login-form [name="csrf_token"]').input_value()
         page.evaluate(
             """async token => {
