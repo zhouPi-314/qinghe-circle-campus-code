@@ -120,13 +120,23 @@ class PublicE2E:
 
     @staticmethod
     def _wait_for_turnstile(page: Page) -> None:
-        page.wait_for_function(
-            """() => {
-                const field = document.querySelector('[name="cf-turnstile-response"]');
-                return Boolean(field && field.value && field.value.length > 10);
-            }""",
-            timeout=90_000,
-        )
+        for attempt in range(3):
+            try:
+                page.wait_for_function(
+                    """() => {
+                        const field = document.querySelector(
+                            '[name="cf-turnstile-response"]'
+                        );
+                        return Boolean(field && field.value && field.value.length > 10);
+                    }""",
+                    timeout=60_000,
+                )
+                return
+            except Exception:
+                if attempt == 2:
+                    raise
+                page.reload(wait_until="domcontentloaded")
+                page.wait_for_timeout(8_000)
 
     @staticmethod
     def _require_login_form(page: Page) -> None:
