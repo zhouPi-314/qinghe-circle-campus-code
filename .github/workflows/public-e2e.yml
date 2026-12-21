@@ -31,7 +31,7 @@ jobs:
       - name: Run public multi-role business loops
         env:
           QINGHE_PUBLIC_E2E_CONFIG: ${{ secrets.QINGHE_PUBLIC_E2E_CONFIG }}
-          QINGHE_E2E_HEADLESS: "0"
+          QINGHE_E2E_HEADLESS: "1"
           PYTHONUNBUFFERED: "1"
         shell: powershell
         working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
