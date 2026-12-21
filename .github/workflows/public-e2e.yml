@@ -23,7 +23,7 @@ jobs:
           QINGHE_PUBLIC_E2E_CONFIG: ${{ secrets.QINGHE_PUBLIC_E2E_CONFIG }}
           PYTHONUNBUFFERED: "1"
         shell: powershell
-        working-directory: D:\Python期末项目设计\01-项目源码与开发文档\qinghe-circle-campus-code
+        working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
         run: |
           $log = "D:\AI-Toolbox\qinghe-public-e2e-last.log"
           $script = Get-Content -Raw -Encoding utf8 tools/public_e2e_browser_use.py
