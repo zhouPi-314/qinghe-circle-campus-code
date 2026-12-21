@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   public-e2e:
-    runs-on: windows-latest
+    runs-on: [self-hosted, windows, public-e2e]
     timeout-minutes: 20
 
     steps:
