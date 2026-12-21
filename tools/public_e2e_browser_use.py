@@ -8,6 +8,7 @@ credentials from QINGHE_PUBLIC_E2E_CONFIG and never prints or persists them.
 import json
 import os
 import re
+import urllib.request
 from datetime import UTC, datetime, timedelta
 
 BASE = "https://qinghecircle.dpdns.org"
@@ -20,13 +21,26 @@ def pass_(message):
     print("[PASS]", message, flush=True)
 
 
+def wait_for_health():
+    for _ in range(8):
+        try:
+            with urllib.request.urlopen(BASE + "/health", timeout=15) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if payload.get("status") == "ok":
+                return
+        except Exception:
+            pass
+        wait(4)
+    raise RuntimeError("公网应用或数据库健康检查未恢复")
+
+
 def logout():
     goto_url(BASE + "/")
     wait_for_load()
     token = js(
         """document.querySelector(
             '[action="/auth/logout"] [name="csrf_token"]'
-        )?.value || "" """
+        )?.value || ''"""
     )
     if token:
         js(
@@ -46,7 +60,7 @@ def choose_role(role):
     goto_url(BASE + "/auth/login")
     wait_for_load()
     token = js(
-        """document.querySelector('#login-form [name="csrf_token"]')?.value || """""
+        """document.querySelector('#login-form [name="csrf_token"]')?.value || ''"""
     )
     if not token:
         raise RuntimeError("公网登录表单未加载")
@@ -72,17 +86,17 @@ def choose_role(role):
 
 
 def wait_turnstile():
-    for attempt in range(3):
-        for _ in range(45):
+    for attempt in range(2):
+        for _ in range(30):
             token = js(
                 """document.querySelector(
                     '[name="cf-turnstile-response"]'
-                )?.value || "" """
+                )?.value || ''"""
             )
             if token:
                 return
             wait(2)
-        if attempt < 2:
+        if attempt == 0:
             goto_url(BASE + "/auth/login")
             wait_for_load()
             wait(10)
@@ -329,9 +343,9 @@ def registration_entry():
     goto_url(BASE + "/auth/register")
     wait_for_load()
     body = js("document.body.innerText")
-    if "学生注册" not in body or "安全验证" not in body:
-        raise RuntimeError("公网注册入口或安全验证未开放")
-    pass_("学校选择、注册入口与安全验证")
+    if "学生注册" not in body or "图形验证码" not in body or "短信验证码" not in body:
+        raise RuntimeError("公网注册入口、图形验证码或短信验证码未开放")
+    pass_("学校选择、注册入口、图形验证码与短信验证码")
 
 
 def manager_boundaries():
@@ -454,6 +468,7 @@ def review_donation_and_publish(project_id, title):
 
 
 def run():
+    wait_for_health()
     students = CONFIG["students"]
     manager = CONFIG["station_manager"]
     registration_entry()
