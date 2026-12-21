@@ -18,24 +18,15 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Install Edge automation dependency
-        shell: powershell
-        working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
-        run: |
-          python -c "import playwright"
-          if ($LASTEXITCODE -ne 0) {
-            python -m pip install -r requirements-e2e.txt
-            exit $LASTEXITCODE
-          }
-
       - name: Run public multi-role business loops
         env:
           QINGHE_PUBLIC_E2E_CONFIG: ${{ secrets.QINGHE_PUBLIC_E2E_CONFIG }}
-          QINGHE_E2E_HEADLESS: "1"
           PYTHONUNBUFFERED: "1"
         shell: powershell
-        working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
+        working-directory: D:\Python期末项目设计\01-项目源码与开发文档\qinghe-circle-campus-code
         run: |
           $log = "D:\AI-Toolbox\qinghe-public-e2e-last.log"
-          python tools/public_e2e_smoke.py *>&1 | Tee-Object -FilePath $log
+          $script = Get-Content -Raw -Encoding utf8 tools/public_e2e_browser_use.py
+          $script | & "D:\AI-Toolbox\BrowserUse\scripts\Invoke-BrowserUse.ps1" -Mode A *>&1 |
+            Tee-Object -FilePath $log
           exit $LASTEXITCODE
