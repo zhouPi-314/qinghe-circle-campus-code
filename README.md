@@ -10,6 +10,7 @@
 [![Flask](https://img.shields.io/badge/Flask-3-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.x-D71F00)](https://www.sqlalchemy.org/)
+[![Version](https://img.shields.io/badge/version-v1.1.0-0969DA)](https://github.com/zhouPi-314/qinghe-circle-campus-code/releases/tag/v1.1.0)
 [![License](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
 [![Online](https://img.shields.io/badge/status-online-2EA44F)](https://qinghecircle.dpdns.org)
 
