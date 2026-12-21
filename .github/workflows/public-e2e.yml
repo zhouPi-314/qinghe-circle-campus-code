@@ -18,13 +18,6 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - name: Sync persistent public test harness
-        shell: powershell
-        run: |
-          $repo = "D:\AI-Toolbox\qinghe-public-e2e-repo"
-          git -C $repo fetch origin main
-          git -C $repo merge --ff-only origin/main
-
       - name: Install Edge automation dependency
         shell: powershell
         working-directory: D:\AI-Toolbox\qinghe-public-e2e-repo
