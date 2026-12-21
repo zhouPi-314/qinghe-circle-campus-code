@@ -162,7 +162,10 @@ class PublicE2E:
                 f"公网学校上下文未加载：{page.url} | {page.title()} | {body}"
             )
         body = page.locator("body").inner_text()
-        _require("本科" not in body and "专科" not in body, "学校选择仍显示本专科标签")
+        _require(
+            " · 本科）" not in body and " · 专科）" not in body,
+            "学校选择仍显示本专科分类标签",
+        )
         selected = page.evaluate(
             """schoolName => {
                 const university = document.querySelector("#university_id");

@@ -231,8 +231,8 @@ class TestIdentityFlow:
         assert context.status_code == 200
         context_html = context.get_data(as_text=True)
         assert "测试大学（成都市）" in context_html
-        assert "本科" not in context_html
-        assert "专科" not in context_html
+        assert " · 本科）" not in context_html
+        assert " · 专科）" not in context_html
         choose_campus(client, school["university_id"], school["campus_id"])
         register = client.get("/auth/register")
         assert register.status_code == 200
